@@ -139,7 +139,10 @@ dialog{border:0;border-radius:14px;width:min(1080px,95vw);max-height:92vh;max-he
 .it input[aria-invalid=true]{border-color:var(--coral);background:var(--coral2)}
 #rx footer{background:var(--card);color:var(--ink);border-top:1px solid var(--line);padding:12px 20px;display:block}
 #out{grid-column:1/-1;display:grid;gap:10px;background:var(--card);border:2px solid var(--coral);border-radius:10px;padding:14px}#out:empty{display:none}#out .qr{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center}#out .qr svg{width:170px;height:170px;background:#fff;border-radius:8px}
-.tpl{display:flex;gap:6px}.tpl button:first-child{flex:1;justify-content:flex-start;text-align:left}
+#cs{grid-column:1/-1;background:var(--card);border-radius:10px;box-shadow:var(--sh);padding:14px;display:grid;gap:10px}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:end}.cr label{font-weight:700;font-size:16px;display:grid;gap:3px}.cr input{font-weight:400}
+#cl{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}#cl h3{font-size:19px}
+.tpl{display:flex;flex-wrap:wrap;gap:6px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:8px}.tpl.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}.tpl .o{flex:1 1 265px;border:0;justify-content:flex-start;text-align:left;padding:4px 8px}.tpl small{display:block;color:var(--mute);font-size:14px;font-weight:400}.tpl button{min-height:44px}
 
 /* 對方練習頁 */
 #pt{display:none}#st{scroll-margin-top:-74px}
@@ -222,8 +225,10 @@ footer .lk{background:none;border:0;padding:8px 0;min-height:44px;font:inherit;f
 </div></footer>
 <div id="tabs" role="group" aria-label="主要功能"><button type="button" data-do="home"><svg class="i"><use href="#s-f"/></svg>找問題</button><button type="button" data-do="fav"><svg class="i"><use href="#s-h"/></svg><span>最愛 <span class="nf">0</span></span></button><button type="button" data-do="rx"><svg class="i"><use href="#s-r"/></svg><span>處方箋 <span class="nr">0</span></span></button></div>
 <dialog id="rx" aria-labelledby="rxh"><header><img id="rximg" alt=""><h2 id="rxh">復能處方箋</h2><button type="button" data-do="close">關閉</button></header>
-<div id="rb"><div id="out" role="status"></div><div class="fm"><label>處方箋名稱<input id="r-t" maxlength="40"></label><label>開給誰<select id="r-to"></select></label><label>練習頻率<input id="r-f" maxlength="60" placeholder="例如：活動每天練，運動每週 3 天"></label><label>整體提醒<textarea id="r-n" rows="3" maxlength="300" placeholder="例如：坐穩再開始，手痠就休息"></textarea></label><label>開立的人<input id="r-b" maxlength="40" placeholder="例如：王小明 職能治療師"></label>
-<p class="src">網址裡會帶著這些文字，拿到網址的人都看得到。請不要寫全名、病歷號、診斷或電話。</p><div class="bts"><button type="button" data-do="tpl">存成範本</button><button type="button" data-do="text">複製 LINE 文字</button><button type="button" data-do="clr">清空</button></div><div id="rt"></div></div><div id="ri"></div></div>
+<div id="rb"><div id="out" role="status"></div><section id="cs" aria-label="個案存檔"><div class="cr"><label>個案代號<input id="r-c" maxlength="30" placeholder="例如：A01 或 週三班"></label><button type="button" class="p" data-do="keep">存檔</button></div>
+<div class="bts"><button type="button" data-do="cases" aria-expanded="false" aria-controls="cl">我的個案 <span id="cn">0</span></button><button type="button" data-do="fresh1">新的一份</button><button type="button" data-do="dl1">下載這份</button><button type="button" data-do="pickf">上傳檔案</button></div>
+<p class="src">代號不會放進網址，但會寫進下載的檔案。請用代號，不要寫全名或病歷號。</p><input id="fi" type="file" accept=".json,application/json" multiple hidden><div id="cl" hidden></div></section><div class="fm"><label>處方箋名稱<input id="r-t" maxlength="40"></label><label>開給誰<select id="r-to"></select></label><label>練習頻率<input id="r-f" maxlength="60" placeholder="例如：活動每天練，運動每週 3 天"></label><label>整體提醒<textarea id="r-n" rows="3" maxlength="300" placeholder="例如：坐穩再開始，手痠就休息"></textarea></label><label>開立的人<input id="r-b" maxlength="40" placeholder="例如：王小明 職能治療師"></label>
+<p class="src">網址裡會帶著這些文字，拿到網址的人都看得到。請不要寫全名、病歷號、診斷或電話。</p><div class="bts"><button type="button" data-do="text">複製 LINE 文字</button></div></div><div id="ri"></div></div>
 <footer><div class="bts"><button type="button" class="p" data-do="make">產生網址</button><button type="button" data-do="view">預覽對方畫面</button></div></footer></dialog>
 <div id="pt"></div>
 <script src="qr.js"></script><script src="data.js"></script><script src="moves.js"></script>
@@ -240,7 +245,7 @@ const SYN={洗頭:'床上',便祕:'便秘',大便:'便秘 馬桶 尿布',小便:
 const TWN=v=>D.v[v].r==='台灣',place=v=>TWN(v)?'':D.v[v].co&&D.v[v].co!=='國外'?D.v[v].co+'影片':D.v[v].r?D.v[v].r+'影片':'';
 /* 專業備註：影片說法和現行做法不同的地方 */
 const noteHTML=v=>(v.n||[]).map(n=>`<div class="note"><b>專業備註${n.conf==='爭議'?'：各家做法不同':''}</b>${n.said?`<p>${EMBED&&n.s!=null?`<button type="button" data-at="${n.s}">${mm(n.s)}</button> `:n.s!=null?`${mm(n.s)} `:''}${E(n.said)}</p>`:''}<p><strong>${n.conf==='爭議'?'說明':'建議'}：</strong>${E(n.fix)}</p>${n.why?`<p class="src">${E(n.why)}</p>`:''}${n.url?`<p class="src">出處：<a href="${E(n.url)}" target="_blank" rel="noopener">${E(n.src||'連結')}</a></p>`:''}</div>`).join('');
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 const byQ={},byId={},byV={};for(const c of D.c){(byQ[c.q]??=[]).push(c);(byV[c.v]??=[]).push(c);byId[c.id]=c}
 for(const m of window.MV){m.mv=1;byId[m.id]=m}
 const Q=D.q.filter(q=>byQ[q.id]),gName=g=>GR.find(x=>x[0]===g)[1],qt=c=>c.mv?c.t:Q.find(q=>q.id===c.q).t;
@@ -252,7 +257,7 @@ let gp=get('ltc-g','衰弱'),act='',stk='',cur=null,clip=null,term='',view='q',s
 const okS=c=>src==='all'||(src==='tw')===TWN(c.v),inQ=q=>byQ[q.id].filter(okS),first=q=>inQ(q)[0]||byQ[q.id][0];
 const cnt=id=>{const n=byQ[id].filter(c=>TWN(c.v)).length;return[n,byQ[id].length-n]};
 let fav=get('ltc-fav',[]).filter(i=>byId[i]),tpl=get('ltc-tpl',[]);
-const blank=()=>({t:NAME,to:'',f:'',n:'',by:get('ltc-by',''),items:[]});
+const blank=()=>({c:'',t:NAME,to:'',f:'',n:'',by:get('ltc-by',''),items:[]});
 let rx=get('ltc-rx',null)||blank();
 if(rx.t==='生活復能交接單')rx.t=NAME;rx.items=rx.items.filter(x=>byId[x.id]);
 const fresh=id=>({id,ks:byId[id].st.map((_,i)=>i)}),inRx=c=>rx.items.some(x=>x.id===c.id);
@@ -325,7 +330,7 @@ function drawList(){drawCats();if(view!=='fav'&&mode==='m'){const h=mhits(),q=te
   $('#list').innerHTML=`<h2>${term?'找到 '+h.length+' 個運動':(mf.p?mf.p+'的運動':'肌力運動')+' '+h.length+' 個'}</h2>`+(h.map(mBtn).join('')||'<p>沒有符合的運動。把其中一個條件改成全部，或換一個字。</p>')+(q.length?`<h2>相關的生活問題 ${q.length} 個</h2>`+q.map(qBtn).join(''):'');
   $$('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.do==='home'));return h}
  const h=hits(),me=term?mhits():[],now=[gName(gp),act&&ACT.find(a=>a[0]===act)[2],stk].filter(Boolean).join('・');
- if(view==='fav')$('#list').innerHTML=`<h2>我的最愛</h2>${fav.length?`<button type="button" class="p" data-do="allfav" style="justify-content:center">全部加入處方箋</button>${fav.map(i=>card(byId[i])).join('')}`:'<p>還沒有收藏。看到不錯的片段或運動，按愛心就會留在這裡，下次開立可以直接用。</p>'}<p class="src">最愛、處方草稿和範本都存在這個瀏覽器。換手機或電腦不會跟著過去。</p>`;
+ if(view==='fav')$('#list').innerHTML=`<h2>我的最愛</h2>${fav.length?`<button type="button" class="p" data-do="allfav" style="justify-content:center">全部加入處方箋</button>${fav.map(i=>card(byId[i])).join('')}`:'<p>還沒有收藏。看到不錯的片段或運動，按愛心就會留在這裡，下次開立可以直接用。</p>'}<p class="src">最愛和個案存檔都存在這個瀏覽器。要換裝置或交給同事，請到「處方箋」下載檔案，再到另一台上傳。</p>`;
  else $('#list').innerHTML=`<h2>${term?'找到 '+h.length+' 個問題':E(now)}</h2><div class="seg" role="group" aria-label="影片來源">${[['all','全部'],['tw','台灣'],['fo','國外']].map(([k,l])=>`<button type="button" data-src="${k}" aria-pressed="${src===k}">${l}</button>`).join('')}</div>`+(h.map(qBtn).join('')||'<p>這個組合還沒有影片。把「卡在哪裡」改成全部，或換一個活動。</p>')+(me.length?`<h2>相關的運動 ${me.length} 個</h2>`+me.map(mBtn).join(''):'');
  $$('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.do===(view==='fav'?'fav':'home')));return h}
 function drawPane(){kill();if(clip?.mv){const L=MV.filter(m=>m!==clip&&m.po===clip.po&&m.p[0]===clip.p[0]).slice(0,6);$('#pane').innerHTML=`<button class="back" type="button" data-do="back">回到清單</button><p class="src">肌力運動・${clip.p.join('、')}</p>${moveHTML(clip)}${L.length?`<h3>同部位、同姿勢的運動</h3><div class="more">${L.map(card).join('')}</div>`:''}`;return}const q=Q.find(x=>x.id===cur);if(!q)return;const cs=byQ[cur],tw=TWN(clip.v),G=[[true,'台灣'],[false,'國外']].map(([t,l])=>[t,l,cs.filter(c=>TWN(c.v)===t)]),same=byV[clip.v].filter(x=>x!==clip&&x.q!==cur);
@@ -359,10 +364,29 @@ function dec2(h){const c=h.slice(1,3),s=h.slice(3);if(ck(s)!==c)throw 0;const n=
  return[1,L[0]||NAME,L[1]||'',L[2]||'',L[3]||'',new Date(D0+N(m[1])*864e5).toISOString().slice(0,10),it.map((x,i)=>{const id=N(x[1]);return[id,N(x[2]),N(x[3]),L[4+i]||'',+x[4]||0,x[5]?N(x[5]):byId[id]?all(byId[id]):0,L[4+it.length+i]||'']}),+m[2]||0]}
 function real(id,s,e,m,h,ks,dz){const b=byId[id];if(!b)return null;if(b.mv)return{...b,m:String(m||'').slice(0,200),h:HELP[h]?+h:0,dz:String(dz||b.d).slice(0,80),ks:b.st.filter((_,i)=>ks>>i&1)};const d=D.v[b.v].d;s=Number.isFinite(+s)&&+s>=0?Math.floor(+s):b.s;e=Number.isFinite(+e)&&+e>0?Math.floor(+e):b.e;e=Math.min(e,d);if(e<=s){s=b.s;e=b.e}return{...b,s,e,m:String(m||'').slice(0,200),h:HELP[h]?+h:0,ks:b.st.filter((_,i)=>ks>>i&1)}}
 const live=x=>real(x.id,x.s??byId[x.id].s,x.e??byId[x.id].e,x.m,x.h|0,(x.ks||[]).reduce((n,i)=>n|1<<i,0),x.dz);
-function drawRx(){$('#r-t').value=rx.t;$('#r-f').value=rx.f;$('#r-n').value=rx.n;$('#r-b').value=rx.by;$('#r-to').innerHTML=TO.map(t=>`<option value="${t}" ${t===(rx.to||'')?'selected':''}>${t||'請選擇'}</option>`).join('');$('#out').innerHTML='';
+function drawRx(){$('#r-t').value=rx.t;$('#r-f').value=rx.f;$('#r-n').value=rx.n;$('#r-b').value=rx.by;$('#r-c').value=rx.c||'';drawCs();$('#r-to').innerHTML=TO.map(t=>`<option value="${t}" ${t===(rx.to||'')?'selected':''}>${t||'請選擇'}</option>`).join('');$('#out').innerHTML='';
  $('#ri').innerHTML=rx.items.map((x,k)=>{const c=live(x);return `<div class="it" data-k="${k}"><i class="${c.mv?'z':''}" style="background-image:url(${pic(c)})"></i><div>${kd(c)}<b>${k+1}. ${E(qt(c))}</b><p class="src">${E(sub(c))}</p></div><div class="mv"><button type="button" data-mv="-1" aria-label="往前移" ${k?'':'disabled'}>↑</button><button type="button" data-mv="1" aria-label="往後移" ${k<rx.items.length-1?'':'disabled'}>↓</button></div>
- <div class="ed ${c.mv?'m':''}">${c.mv?`<label style="grid-column:1/3">次數組數<input data-f="dz" maxlength="80" value="${E(c.dz)}"></label>`:`<label>從<input data-f="s" inputmode="numeric" value="${mm(c.s)}"></label><label>到<input data-f="e" inputmode="numeric" value="${mm(c.e)}"></label>`}<label>協助程度<select data-f="h">${HELP.map((t,i)=>`<option value="${i}" ${i===(x.h|0)?'selected':''}>${t||'未指定'}</option>`).join('')}</select></label><label>${c.mv?'給他的提醒':'這段怎麼做'}<input data-f="m" maxlength="200" value="${E(x.m||'')}" placeholder="${c.mv?'例如：手扶椅背，先做 1 組':'例如：先讓他自己拉到膝蓋，再幫忙'}"></label></div>${byId[x.id].st.length?`<fieldset><legend>這次要做到的關鍵處，不需要的取消勾選</legend>${byId[x.id].st.map((t,i)=>`<label><input type="checkbox" data-ks="${i}" ${(x.ks||[]).includes(i)?'checked':''}><span>${E(t)}</span></label>`).join('')}</fieldset>`:''}<button type="button" data-rm="${k}" style="grid-column:1/-1;justify-self:start">移除這項</button></div>`}).join('')||`<p>處方箋還是空的。先關閉這個視窗，看到適合的影片或運動就按「加入處方箋」。</p>${fav.length?'<button type="button" data-do="allfav" style="justify-self:start">從我的最愛全部加入</button>':''}`;
- $('#rt').innerHTML=tpl.length?`<h3 style="margin-bottom:6px">我的範本</h3><div style="display:grid;gap:6px">${tpl.map((t,k)=>`<div class="tpl"><button type="button" data-use="${k}">${E(t.t)}（${t.items.length} 項）</button><button type="button" data-del="${k}" aria-label="刪除範本 ${E(t.t)}">刪除</button></div>`).join('')}</div>`:''}
+ <div class="ed ${c.mv?'m':''}">${c.mv?`<label style="grid-column:1/3">次數組數<input data-f="dz" maxlength="80" value="${E(c.dz)}"></label>`:`<label>從<input data-f="s" inputmode="numeric" value="${mm(c.s)}"></label><label>到<input data-f="e" inputmode="numeric" value="${mm(c.e)}"></label>`}<label>協助程度<select data-f="h">${HELP.map((t,i)=>`<option value="${i}" ${i===(x.h|0)?'selected':''}>${t||'未指定'}</option>`).join('')}</select></label><label>${c.mv?'給他的提醒':'這段怎麼做'}<input data-f="m" maxlength="200" value="${E(x.m||'')}" placeholder="${c.mv?'例如：手扶椅背，先做 1 組':'例如：先讓他自己拉到膝蓋，再幫忙'}"></label></div>${byId[x.id].st.length?`<fieldset><legend>這次要做到的關鍵處，不需要的取消勾選</legend>${byId[x.id].st.map((t,i)=>`<label><input type="checkbox" data-ks="${i}" ${(x.ks||[]).includes(i)?'checked':''}><span>${E(t)}</span></label>`).join('')}</fieldset>`:''}<button type="button" data-rm="${k}" style="grid-column:1/-1;justify-self:start">移除這項</button></div>`}).join('')||`<p>處方箋還是空的。先關閉這個視窗，看到適合的影片或運動就按「加入處方箋」。</p>${fav.length?'<button type="button" data-do="allfav" style="justify-self:start">從我的最愛全部加入</button>':''}`;}
+/* ---- 個案存檔：只存在這個瀏覽器；要給別人就下載檔案 ---- */
+const sid=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),str=(v,n)=>typeof v==='string'?v.replaceAll('\x01','').slice(0,n):'',int=v=>Number.isInteger(v)&&v>=0?v:undefined;
+/* 檔案內容一律重新整理過才收：只留認得的欄位和還在網站上的項目 */
+function clean(o){if(!o||typeof o!=='object'||!Array.isArray(o.items))return null;const r={sid:/^c[0-9a-z]{6,24}$/.test(o.sid)?o.sid:sid(),at:Number.isFinite(o.at)?o.at:Date.now(),c:str(o.c,30),t:str(o.t,40)||NAME,to:TO.includes(o.to)?o.to:'',f:str(o.f,60),n:str(o.n,300),by:str(o.by,40),items:[]};if(r.t==='生活復能交接單')r.t=NAME;
+ for(const x of o.items.slice(0,60)){const b=x&&byId[x.id];if(!b||r.items.some(y=>y.id===b.id))continue;const y={id:b.id,ks:(Array.isArray(x.ks)?x.ks:[]).filter((n,i,a)=>int(n)!=null&&n<b.st.length&&a.indexOf(n)===i)},a=int(x.s),e=int(x.e);if(!b.mv&&a!=null&&e>a&&e<=D.v[b.v].d){y.s=a;y.e=e}if(str(x.m,200))y.m=str(x.m,200);if(HELP[int(x.h)])y.h=x.h;if(b.mv&&str(x.dz,80))y.dz=str(x.dz,80);r.items.push(y)}
+ r.miss=o.items.length-r.items.length;return r}
+const snap=o=>{const{at,miss,...r}=clean(o);return r},body=o=>{const{sid,...r}=snap(o);return JSON.stringify(r)},nm=o=>o.c||(o.t!==NAME?o.t:'')||'未命名';
+tpl=tpl.map(clean).filter(Boolean).map(({miss,...x})=>x);
+const saved=()=>tpl.find(x=>x.sid===rx.sid),dirty=()=>{const o=saved();return o?body(o)!==body(rx):rx.items.length>0};
+function drawCs(){$('#cn').textContent=tpl.length;const b=$('[data-do=keep]'),o=saved();b.textContent=o?(dirty()?'存檔（有修改）':'已存檔'):'存檔';
+ $('#cl').innerHTML=`<h3>我的個案 ${tpl.length} 份</h3>`+(tpl.length?[...tpl].sort((a,b)=>b.at-a.at).map(x=>`<div class="tpl ${x.sid===rx.sid?'on':''}"><button type="button" class="o" data-use="${x.sid}"><span><b>${E(nm(x))}</b><small>${x.items.length} 項・${new Date(x.at).toLocaleDateString('sv')} 存檔${x.sid===rx.sid?'・正在編輯':''}</small></span></button><button type="button" data-cp="${x.sid}" aria-label="複製 ${E(nm(x))} 給另一位個案">複製</button><button type="button" data-dl="${x.sid}" aria-label="下載 ${E(nm(x))}">下載</button><button type="button" data-del="${x.sid}" aria-label="刪除 ${E(nm(x))}">刪除</button></div>`).join('')+'<button type="button" data-do="dlall" style="justify-self:start">全部下載（備份）</button>':'<p>還沒有存檔。開好一份後，填代號再按「存檔」；也可以上傳同事給你的檔案。</p>')+'<p class="src">存檔只在這個瀏覽器。清除瀏覽器資料就會不見，請定期下載備份。</p>'}
+function undo(msg,back){$('#out').innerHTML=`<p>${msg} <button type="button" id="undo">復原</button></p>`;$('#undo').onclick=()=>{back();save();drawRx();drawPane();say('已復原。')};up()}
+function load(o,msg){const old=rx;rx=o;save();drawRx();drawPane();undo(msg,()=>{rx=old})}
+function dl(L,name){const u=URL.createObjectURL(new Blob([JSON.stringify({app:'reable-rx',v:1,date:today(),list:L.map(x=>({...snap(x),at:x.at||Date.now()}))},null,1)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name.replace(/[\\/:*?"<>|\s]+/g,'_')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3);say(`已下載「${E(a.download)}」。傳給同事後，請他打開這個網站，在處方箋按「上傳檔案」。`)}
+async function take(files){let add=0,same=0,miss=0;const bad=[],before=tpl.slice();
+ for(const f of files){try{if(f.size>3e6)throw 0;const j=JSON.parse((await f.text()).replace(/^\uFEFF/,''));if(j?.app!=='reable-rx'||!Array.isArray(j.list)||!j.list.length)throw 0;const L=j.list.slice(0,500).map(clean).filter(o=>o&&(o.items.length||o.c));if(!L.length)throw 0;
+   for(const{miss:m,...o}of L){miss+=m;const h=tpl.find(x=>x.sid===o.sid);if(h&&body(h)===body(o)){same++;continue}if(h){o.sid=sid();o.c=((o.c||nm(h)).slice(0,24)+'（上傳）')}tpl.push(o);add++}}catch{bad.push(f.name)}}
+ if(add&&!put('ltc-tpl',tpl)){tpl=before;drawCs();return say('空間不足，沒有存進去。請先下載備份，再刪掉不用的個案。')}
+ save();drawCs();if(add||same){$('#cl').hidden=false;$('[data-do=cases]').setAttribute('aria-expanded',true)}
+ say([add?`已加入 ${add} 份個案，在「我的個案」按名稱就能打開。`:'',same?`${same} 份和現有的相同，沒有重複加入。`:'',miss?`有 ${miss} 項網站上已經沒有，略過了。`:'',bad.length?`這些檔案讀不到，請確認是從本站下載的 .json：${bad.map(E).join('、')}`:''].filter(Boolean).join('<br>'))}
 const up=()=>{$('#rb').scrollTop=0},say=h=>{$('#out').innerHTML=`<p>${h}</p>`;up()};
 async function clip2(s,ok){try{await navigator.clipboard.writeText(s);say(ok)}catch{$('#out').innerHTML='<p>這個瀏覽器不能自動複製，請長按下面的文字複製。</p><textarea readonly rows="4"></textarea>';const t=$('#out textarea');t.value=s;t.select();up()}}
 const chk=()=>{if(!rx.items.length){say('先加入至少一個影片或運動。');return false}if($('#ri [aria-invalid=true]')){say('有片段的時間需要修改：請寫成 0:12 這種格式，結束要比開始晚。');return false}return true};
@@ -403,8 +427,12 @@ const DO={
  view(){if(chk())client(pack(),true)},unview(){leavePt();DO.rx()},
  own(){window.openReport?openReport({type:'其他',item:clip?clip.v||clip.t:'',itemName:'權利人聯絡：要求下架或更正'+(clip?'／'+(clip.mv?clip.t:D.v[clip.v].t):'')}):say('聯絡表單還沒載入，請稍後再按一次。')},
  text(){if(chk())clip2(lines(),'文字已複製，可以貼到 LINE。這個版本會連到 YouTube，國外影片在 YouTube 上沒有中文翻譯。')},
- tpl(){if(!chk())return;const t=structuredClone(rx),k=tpl.findIndex(x=>x.t===t.t);k<0?tpl.push(t):tpl[k]=t;save();drawRx();say(`已存成範本「${E(rx.t)}」。`)},
- clr(){const o=rx;rx=blank();rx.by=o.by;save();drawRx();drawPane();$('#out').innerHTML='<p>已清空。<button type="button" id="undo">復原</button></p>';$('#undo').onclick=()=>{rx=o;save();drawRx();drawPane()}},
+ keep(){if(!rx.items.length)return say('先加入至少一個影片或運動，再存檔。');if(!rx.c?.trim()){say('請先填個案代號，例如 A01。');$('#r-c').focus();return}
+  const b=tpl.slice(),o={...snap(rx),at:Date.now()},k=tpl.findIndex(x=>x.sid===rx.sid);if(k<0)o.sid=sid();rx.sid=o.sid;k<0?tpl.push(o):tpl[k]=o;if(!put('ltc-tpl',tpl)){tpl=b;if(k<0)delete rx.sid;return say('這個瀏覽器沒有存進去（可能是無痕模式或空間不足）。請改按「下載這份」。')}save();drawCs();say(`已存檔「${E(nm(o))}」。`)},
+ cases(b){const c=$('#cl');c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden);drawCs()},
+ fresh1(){const d=dirty(),n=blank();n.by=rx.by;load(n,d?'已換成新的一份，剛才那份還沒存檔。':'已換成新的一份。')},
+ dl1(){if(!rx.items.length)return say('先加入至少一個影片或運動，再下載。');dl([rx],`復能處方箋_${nm(rx)}_${today()}`)},
+ dlall(){dl(tpl,`復能處方箋_全部${tpl.length}份_${today()}`)},pickf(){$('#fi').click()},
  allfav(){for(const i of fav)if(!rx.items.some(x=>x.id===i))rx.items.push(fresh(i));save();fav.forEach(redraw);drawRx();if(!$('#rx').open)$('#rx').showModal()},
  prev(){step(R.k-1)},
  done(){if(!R.done.includes(R.k)){R.done.push(R.k);put(R.key,{d:today(),l:R.done,c:R.ck})}if(R.k<R.items.length-1)step(R.k+1);else{drawPt();scrollTo({top:0})}}};
@@ -424,11 +452,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(d.go)step(+d.go);
  else if(d.mv){const k=+t.closest('.it').dataset.k,n=k+ +d.mv;[rx.items[k],rx.items[n]]=[rx.items[n],rx.items[k]];save();drawRx()}
  else if(d.rm){const x=rx.items.splice(+d.rm,1)[0];save();drawRx();redraw(x.id)}
- else if(d.use){rx=structuredClone(tpl[+d.use]);rx.items=rx.items.filter(x=>byId[x.id]);save();drawRx();drawPane()}
- else if(d.del){tpl.splice(+d.del,1);save();drawRx()}});
-$('#rx').addEventListener('input',e=>{const f={'r-t':'t','r-f':'f','r-n':'n','r-b':'by','r-to':'to'}[e.target.id];if(f){rx[f]=e.target.value;if(f==='by')put('ltc-by',rx.by)}
+ else if(d.use){const o=tpl.find(x=>x.sid===d.use),w=dirty();load(structuredClone(o),`已打開「${E(nm(o))}」。${w?'剛才那份有沒存的修改。':''}`)}
+ else if(d.cp){const o=structuredClone(tpl.find(x=>x.sid===d.cp)),w=dirty(),n=nm(o);delete o.sid;o.c='';load(o,`已複製「${E(n)}」的內容，請填新的個案代號再存檔。${w?'剛才那份有沒存的修改。':''}`)}
+ else if(d.dl){const o=tpl.find(x=>x.sid===d.dl);dl([o],`復能處方箋_${nm(o)}_${today()}`)}
+ else if(d.del){const b=tpl.slice(),o=tpl.find(x=>x.sid===d.del);tpl=tpl.filter(x=>x!==o);save();drawCs();undo(`已刪除「${E(nm(o))}」。`,()=>{tpl=b})}});
+$('#rx').addEventListener('input',e=>{const f={'r-t':'t','r-f':'f','r-n':'n','r-b':'by','r-to':'to','r-c':'c'}[e.target.id];if(f){rx[f]=e.target.value;if(f==='by')put('ltc-by',rx.by)}
  else if(e.target.dataset.ks){const x=rx.items[+e.target.closest('.it').dataset.k],i=+e.target.dataset.ks;x.ks=(x.ks||[]).filter(n=>n!==i);if(e.target.checked)x.ks.push(i)}
- else if(e.target.dataset.f){const w=e.target.closest('.it'),x=rx.items[+w.dataset.k],b=byId[x.id];if(e.target.dataset.f==='m')x.m=e.target.value;else if(e.target.dataset.f==='dz'){const v=e.target.value.trim();if(v&&v!==b.d)x.dz=v;else delete x.dz}else if(e.target.dataset.f==='h')x.h=+e.target.value;else{const[si,ei]=w.querySelectorAll('[data-f=s],[data-f=e]'),s=pt(si.value),n=pt(ei.value),ok=s>=0&&n>s&&n<=D.v[b.v].d;si.setAttribute('aria-invalid',!ok);ei.setAttribute('aria-invalid',!ok);if(ok){delete x.s;delete x.e;if(s!==b.s||n!==b.e){x.s=s;x.e=n}}}}save()});
+ else if(e.target.dataset.f){const w=e.target.closest('.it'),x=rx.items[+w.dataset.k],b=byId[x.id];if(e.target.dataset.f==='m')x.m=e.target.value;else if(e.target.dataset.f==='dz'){const v=e.target.value.trim();if(v&&v!==b.d)x.dz=v;else delete x.dz}else if(e.target.dataset.f==='h')x.h=+e.target.value;else{const[si,ei]=w.querySelectorAll('[data-f=s],[data-f=e]'),s=pt(si.value),n=pt(ei.value),ok=s>=0&&n>s&&n<=D.v[b.v].d;si.setAttribute('aria-invalid',!ok);ei.setAttribute('aria-invalid',!ok);if(ok){delete x.s;delete x.e;if(s!==b.s||n!==b.e){x.s=s;x.e=n}}}}save();drawCs()});
+$('#fi').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length)take(f)});
 $('#pt').addEventListener('change',e=>{if(!e.target.dataset.ck)return;const i=+e.target.dataset.ck,a=(R.ck[R.k]||[]).filter(n=>n!==i);if(e.target.checked)a.push(i);R.ck[R.k]=a;put(R.key,{d:today(),l:R.done,c:R.ck})});
 $('#find').addEventListener('input',e=>{term=e.target.value.trim();view='q';const h=drawList();if(innerWidth>900&&term&&h[0]){if(mode==='m')h.includes(clip)||pick(h[0]);else if(!h.some(q=>q.id===cur))pick(first(h[0]))}});
 
