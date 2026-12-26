@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>長照生活復能影片庫</title>
+<meta name="claude:search" content="長照服務對象的生活復能影片庫：衰弱長輩、失能長輩、中風長輩，以及身心障礙者的父母。先選對象，再選活動和卡在哪裡，挑影片片段和關鍵處，組成一個網址，交接給家屬、照服員或本人跟著做。畫面是米白色的紙雕立體書插圖。">
+<meta property="og:title" content="長照生活復能影片庫"><meta property="og:description" content="挑出影片裡的關鍵處，組成一個網址，交接給家屬、照服員或本人。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3ebdd;--card:#fffcf5;--ink:#22304a;--mute:#5f6573;--line:#ddd0ba;--navy:#28446f;--navy2:#e3e8f0;--coral:#bd4438;--coral2:#f8e4dd;--sun:#efc873;--sh:0 1px 0 #fff inset,0 2px 0 #d8c9af,0 8px 18px #6b51281f;--bar:0px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"LXGW WenKai TC","Noto Sans TC",serif;line-height:1.28;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,58px)}h2{font-size:clamp(24px,2.6vw,32px)}h3{font-size:20px}
+p{margin:0}a{color:var(--navy)}[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+button,.b{cursor:pointer;word-break:keep-all;overflow-wrap:anywhere;border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:46px;padding:7px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;color:var(--ink);line-height:1.35}
+button:hover,.b:hover{border-color:var(--navy)}
+.p{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:700}.p:hover{background:#a5382e}
+button[aria-pressed=true]{background:var(--sun);border-color:#c79a3a;font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+[aria-pressed=true] svg.h{fill:var(--coral);stroke:var(--coral)}
+.w{max-width:1280px;margin:auto;padding-inline:max(16px,3vw)}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 12px;font-size:16px;min-height:46px}
+textarea{line-height:1.55;resize:vertical}
+
+/* 封面 */
+#top{position:relative;overflow:hidden;background:#ebe0cd}
+#top .w{display:grid;grid-template-columns:minmax(300px,5fr) 8fr;align-items:center;gap:0}
+#top .tx{display:grid;gap:14px;padding-block:34px;position:relative;z-index:1}
+#top ol{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:7px}#top li b{color:var(--coral);font-family:"LXGW WenKai TC",serif;font-size:21px;margin-right:9px}
+.book{position:relative;margin-right:calc(-1*max(16px,3vw));margin-left:-60px}
+.book img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,#0000,#000 16% 88%,#0000);mask-image:linear-gradient(90deg,#0000,#000 16% 88%,#0000)}
+.book button{position:absolute;background:none;border:2px solid #0000;border-radius:10px;padding:4px;align-items:flex-start;justify-content:flex-start;min-height:44px}
+.book button span{background:var(--card);border-radius:5px;padding:1px 9px;font:700 18px/1.45 "LXGW WenKai TC",serif;box-shadow:0 2px 5px #4a361a55;white-space:nowrap;transition:transform .2s}
+.book button:hover{border-color:#fff}.book button:hover span,.book button.on span{background:var(--coral);color:#fff}.book button:hover span{transform:translateY(-3px)}
+
+/* 分類 */
+#cats{padding-block:18px 8px}#cats .w{display:grid;gap:14px}
+#gs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#gs button{min-height:62px;flex-direction:column;gap:0;font-weight:700;font-size:19px;box-shadow:var(--sh)}#gs small{font-weight:400;font-size:14px;color:var(--mute)}
+#gs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}#gs button[aria-pressed=true] small{color:#fff}
+.grp{display:grid;grid-template-columns:repeat(8,1fr);gap:9px}
+.grp button{flex-direction:column;padding:0 0 5px;gap:0;overflow:hidden;box-shadow:var(--sh);border-color:#e6dac5;transition:transform .18s}
+.grp button:hover:enabled{transform:translateY(-4px) rotate(-.6deg)}
+.grp img{width:100%;aspect-ratio:1/.72;object-fit:cover;display:block}
+.grp b{font:700 20px/1.35 "LXGW WenKai TC",serif}
+.grp button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+#ks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#ks b{margin-right:4px}#ks button{border-radius:23px;min-height:44px}
+.keys{border:2px solid var(--sun);background:#fff8e6;border-radius:10px;padding:12px 14px;display:grid;gap:4px}
+.keys label{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;padding:6px 0;font-weight:700;cursor:pointer;min-height:44px}
+input[type=checkbox]{width:24px;min-height:24px;height:24px;margin:2px 0 0;padding:0;accent-color:var(--coral)}
+.it fieldset{grid-column:1/-1;border:1px solid var(--line);border-radius:8px;padding:6px 12px 10px;margin:0;display:grid;gap:2px}.it legend{font-weight:700;font-size:15px;padding:0 5px}.it fieldset label{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:5px 0;font-size:16px;cursor:pointer}
+select{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 10px;font:inherit;font-size:16px;min-height:46px;color:var(--ink)}
+.help{justify-self:start;background:var(--navy);color:#fff;font-weight:700;border-radius:6px;padding:4px 12px}
+
+/* 工具列 */
+nav{position:sticky;top:0;z-index:6;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:10px;align-items:center}nav label{flex:1}
+nav button{white-space:nowrap}
+#tabs{display:none}
+
+main{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:26px;padding-block:22px 56px;align-items:start}
+#list{display:grid;gap:8px}
+#list>button{justify-content:space-between;text-align:left;width:100%;padding:12px 14px;font-weight:500}
+#list>button small{color:var(--mute);font-weight:400;font-size:14px;white-space:nowrap;flex:none;margin-left:8px}#list>button span{flex:1 1 0}
+#list>button[aria-current=true]{background:var(--navy);border-color:var(--navy);color:#fff}#list>button[aria-current=true] small{color:#fff}
+#pane{background:var(--card);border-radius:12px;padding:clamp(16px,2.2vw,28px);display:grid;gap:18px;box-shadow:var(--sh)}
+.back{justify-self:start;display:none}
+
+/* 播放 */
+.now{display:grid;gap:20px 26px;align-items:start}
+.now.v{grid-template-columns:auto minmax(0,1fr)}
+.pl{display:grid;gap:0;border-radius:10px;overflow:hidden;background:#16130f}
+.v .pl{--h:min(66vh,740px);width:max(300px,calc(var(--h)*9/16))}
+.scr{position:relative;background:#16130f center/contain no-repeat;aspect-ratio:9/16;width:100%}
+.x .scr{aspect-ratio:16/9;background-size:cover}
+.scr iframe,.scr>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.go{display:flex;align-items:center;gap:7px;text-decoration:none;position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:linear-gradient(#0000 40%,#000b);color:#fff;flex-direction:column;justify-content:flex-end;padding:20px;font-weight:700;font-size:18px;text-align:center}
+.go svg{width:78px;height:78px;margin:auto}.go:hover{background:linear-gradient(#0002,#000c)}
+.cap{background:var(--ink);color:#fff;padding:11px 16px;min-height:88px;display:grid;align-content:center;font-size:20px;line-height:1.5;font-weight:500}
+.cap small{display:block;color:#cdd6e6;font-size:14px;font-weight:400}
+.info{display:grid;gap:13px;align-content:start}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--navy);border-radius:10px;overflow:hidden}.seg button{border:0;border-radius:0;background:var(--card);color:var(--navy);font-weight:700;min-height:46px;padding:6px 8px;justify-content:center}.seg button+button{border-left:1px solid var(--navy)}.seg button[aria-pressed=true]{background:var(--navy);color:#fff}.seg button:disabled{color:var(--mute);font-weight:400}
+#list .seg{margin-bottom:4px}
+.note{border:2px solid var(--coral);border-radius:10px;padding:12px 14px;display:grid;gap:6px;background:var(--card)}.note>b{color:var(--coral)}.note p{margin:0}.note button{min-height:34px;padding:2px 10px;font-weight:700}
+.vw{background:var(--navy2);border-radius:10px;padding:10px 14px}.vw b{display:block;color:var(--navy)}
+.cd em{font-style:normal;color:var(--coral);font-weight:700}
+.info ol{margin:0;padding-left:1.4em;display:grid;gap:6px}.info li::marker{color:var(--coral);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:7px}.tags span{background:var(--navy2);color:#20385f;font-weight:700;font-size:15px;padding:2px 11px;border-radius:5px;font-variant-numeric:tabular-nums}.tags .f{background:#fbeccb;color:#604408}
+.warn{background:var(--coral2);color:#7a261d;padding:10px 14px;border-radius:8px}
+.memo{background:#fbeccb;color:#523b08;padding:10px 14px;border-radius:8px;white-space:pre-wrap}
+.nb{white-space:nowrap}
+.src,.tip{color:var(--mute);font-size:15px}
+.tip,.mo{display:none}
+.bts{display:flex;flex-wrap:wrap;gap:8px}
+.tr{border:1px solid var(--line);border-radius:8px;background:#fff}
+.tr summary{cursor:pointer;padding:11px 14px;font-weight:700;min-height:46px}
+.tr div{max-height:340px;overflow:auto;padding:0 6px 8px}
+.tr div button{display:grid;grid-template-columns:52px 1fr;justify-content:start;text-align:left;width:100%;border:0;background:none;padding:7px 8px;align-items:start}
+.tr div button.on{background:#fbeccb}.tr b{color:var(--navy);font-variant-numeric:tabular-nums}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.cd{display:grid;grid-template-columns:1fr auto;border:1px solid var(--line);border-radius:9px;background:#fff;overflow:hidden}
+.cd.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.cd>button{border:0;border-radius:0;background:none}
+.cd .m{display:grid;grid-template-columns:62px 1fr;gap:11px;text-align:left;padding:8px;font-size:16px;justify-content:start}
+.cd i{display:block;width:62px;height:82px;border-radius:5px;background:#ddd center/cover}
+.cd small{display:block;color:var(--mute);font-size:14px}
+.cd>div{display:grid;border-left:1px solid var(--line)}.cd>div button{border:0;border-radius:0;font-size:14px;padding:4px 9px;flex-direction:column;gap:2px}
+
+footer{background:var(--ink);color:#eef1f5;padding-block:32px 44px}footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:26px}footer h3{margin-bottom:6px}footer p{font-size:16px}
+
+/* 開處方 */
+dialog{border:0;border-radius:14px;width:min(1080px,95vw);max-height:92vh;max-height:92dvh;padding:0;background:var(--bg);color:var(--ink);overflow:hidden}dialog[open]{display:grid;grid-template-rows:auto 1fr auto}dialog::backdrop{background:#1d2436b0}
+#rx header{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line)}#rx header img{width:92px;height:74px;object-fit:cover;border-radius:7px}#rx header button{margin-left:auto;white-space:nowrap}
+#rb{overflow:auto;padding:18px 20px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+.fm{display:grid;gap:12px}.fm label{display:grid;gap:3px;font-weight:700;font-size:16px}.fm label input,.fm label textarea{font-weight:400}
+#ri{display:grid;gap:10px}
+.it{background:var(--card);border-radius:10px;box-shadow:var(--sh);padding:12px;display:grid;grid-template-columns:66px 1fr auto;gap:10px 12px}
+.it>i{width:66px;height:88px;border-radius:5px;background:#ddd center/cover}
+.it .mv{display:grid;gap:4px;align-content:start}.it .mv button{min-height:44px;width:44px;padding:0}
+.it .ed{grid-column:1/-1;display:grid;grid-template-columns:84px 84px 190px 1fr;gap:8px}.it .ed label{font-size:14px;color:var(--mute)}
+.it input[aria-invalid=true]{border-color:var(--coral);background:var(--coral2)}
+#rx footer{background:var(--card);color:var(--ink);border-top:1px solid var(--line);padding:12px 20px;display:block}
+#out{grid-column:1/-1;display:grid;gap:10px;background:var(--card);border:2px solid var(--coral);border-radius:10px;padding:14px}#out:empty{display:none}#out .qr{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center}#out .qr svg{width:170px;height:170px;background:#fff;border-radius:8px}
+.tpl{display:flex;gap:6px}.tpl button:first-child{flex:1;justify-content:flex-start;text-align:left}
+
+/* 對方練習頁 */
+#pt{display:none}#st{scroll-margin-top:-74px}
+body.pt>:not(#pt):not(script){display:none!important}body.pt #pt{display:block}
+#pt .hd{background:#ebe0cd}#pt .hd .w{display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:center;padding-block:18px}#pt .hd img{width:100%;border-radius:10px;-webkit-mask-image:radial-gradient(#000 60%,#0000 72%);mask-image:radial-gradient(#000 60%,#0000 72%)}
+#pt .hd div div{display:grid;gap:8px}
+#pt .gd{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;padding-block:22px 40px;align-items:start}
+#pl{display:grid;gap:8px}#pl button{justify-content:flex-start;text-align:left;width:100%}#pl small{display:block;color:var(--mute);font-size:15px}#pl button b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy2);display:grid;place-items:center}#pl button.dn b{background:var(--coral);color:#fff}#pl button[aria-current=true]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+#pt .st{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:clamp(16px,2.2vw,28px);display:grid;gap:16px}
+#pt{font-size:19px}#pt .fin{display:flex;gap:10px;background:var(--card);padding-block:10px calc(10px + env(safe-area-inset-bottom));z-index:3}#pt .fin button{min-height:58px;font-size:20px}#pt .fin .p{flex:1}
+.bar{height:10px;border-radius:5px;background:#d8ccb7;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);transition:width .3s}
+
+@media(max-width:900px){
+ :root{--bar:calc(66px + env(safe-area-inset-bottom))}
+ body{padding-bottom:var(--bar)}body.pt{padding-bottom:0}
+ #top .w{grid-template-columns:1fr;padding-inline:0}#top .tx{padding:20px 16px 0;gap:8px}
+ .book{margin:0}.book img{-webkit-mask-image:none;mask-image:none}
+ #top ol{display:none}.book button{padding:0;justify-content:center}.book button span{font-size:15px;padding:0 6px;flex:none}
+ #gs{grid-template-columns:1fr 1fr}#gs button{min-height:58px;font-size:18px}
+ .grp{grid-template-columns:repeat(4,1fr);gap:7px}.grp b{font-size:16px}
+ #ks{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}#ks>*{flex:none}
+ main{grid-template-columns:minmax(0,1fr);padding-block:14px 30px}
+ nav button{display:none}
+ #tabs{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;inset:auto 0 0;z-index:8;background:var(--card);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+ #tabs button{border:0;background:none;flex-direction:column;gap:1px;font-size:14px;font-weight:700;min-height:56px;padding:4px}#tabs button[aria-current=true]{color:var(--coral)}
+ #pane{display:none}
+ body.det #top,body.det #cats,body.det nav,body.det #list,body.det>footer{display:none}
+ body.det #pane{display:grid;margin:0 -16px;border-radius:0;box-shadow:none;padding:8px 16px 20px;gap:12px}body.det main{padding-block:0}body.det{background:var(--card)}
+ .back{display:inline-flex}
+ .now,.now.v{grid-template-columns:minmax(0,1fr);gap:14px}
+ .pl,.v .pl{width:auto;margin-inline:-16px;border-radius:0}
+ .v .scr{aspect-ratio:auto;height:66vh;height:66svh}.v.ft .scr{height:60vh;height:60svh}
+ .x .pl{position:sticky;top:0;z-index:4}
+ .cap{font-size:20px;min-height:82px}
+ .tip{display:block}
+ body.det #tabs{display:none}.info .bts.a{position:fixed;inset:auto 0 0;z-index:8;flex-wrap:nowrap;background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}.bts.a button{min-height:50px;padding-inline:11px}.bts.a [data-rx]{flex:1}.bts.a .mo{display:inline-flex}
+ dialog{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;margin:0}
+ #rb{grid-template-columns:minmax(0,1fr);padding:14px 16px}#rx header{padding:8px 16px}#rx header img{width:62px;height:50px}#rx footer{padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+ #rx footer .bts button{flex:1}#rx h2{font-size:22px}
+ .it .ed{grid-template-columns:1fr 1fr}.it .ed label:nth-child(n+3){grid-column:1/-1}
+ #pt .hd .w{grid-template-columns:1fr 104px;padding-block:12px}#pt .gd{grid-template-columns:minmax(0,1fr);padding-block:14px 0;gap:14px}
+ #pt .fin{position:sticky;bottom:0}#pt .v .scr{height:60svh}#pt .v.ft .scr{height:54svh}#pt .st{margin-inline:-16px;border-radius:0;padding:14px 16px 0}
+}
+/* 手機橫拿：影片放到最大，翻譯留在畫面上 */
+@media(orientation:landscape) and (max-height:540px){
+ .x .pl{position:relative;width:auto}
+ .x .scr{height:calc(100vh - 4px);height:calc(100svh - 4px);aspect-ratio:auto;width:100%}
+ .x.ft .scr{height:calc(100vh - 66px);height:calc(100svh - 66px)}
+ .cap{min-height:62px;padding:5px 18px;font-size:19px;line-height:1.35}.cap small{display:none}
+ .now.v{grid-template-columns:auto minmax(0,1fr)}.v .pl,.v.ft .pl{width:46vw;margin:0}.v .scr,.v.ft .scr{height:calc(100svh - 80px)}.v:not(.ft) .scr{height:calc(100svh - 16px)}
+ body.play #tabs,body.play .info .bts.a{display:none}body.play{--bar:0px}
+ #pt .fin{position:static}
+ dialog{grid-template-rows:auto 1fr auto}#rx header img{display:none}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+footer .lk{background:none;border:0;padding:8px 0;min-height:44px;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-h" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20z"/></symbol>
+<symbol id="s-r" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M12.500 10.500v7M9 14h7"/></symbol>
+<symbol id="s-f" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></symbol>
+<symbol id="s-p" viewBox="0 0 66 66"><circle cx="33" cy="33" r="32" fill="#fffcf5"/><path d="m26 19 24 14-24 14z" fill="#bd4438"/></symbol>
+</defs></svg>
+<div id="top"><div class="w"><div class="tx">
+<h1><span class="nb">長照生活</span><wbr><span class="nb">復能影片庫</span></h1>
+<p>先想他卡在哪裡，再找怎麼做。把影片的關鍵處挑出來，用一個網址交接給接手的人。</p>
+<ol><li><b>1</b>選對象，再選活動和卡住的地方</li><li><b>2</b>看片段，放進交接單，勾出關鍵處</li><li><b>3</b>產生網址，交給家屬、照服員或本人</li></ol>
+</div><div class="book" role="group" aria-label="立體書，點人物選對象"><div id="bk"></div></div></div></div>
+<section id="cats" aria-label="分類"><div class="w"><div id="gs" role="group" aria-label="選對象"></div><div class="grp on" role="group" aria-label="選活動"></div><div id="ks" role="group" aria-label="卡在哪裡"></div></div></section>
+<nav aria-label="搜尋與工具"><div class="w"><label><input id="find" type="search" placeholder="搜尋：襪子、喘、刷牙、移位…" aria-label="搜尋問題或影片"></label>
+<button type="button" data-do="fav"><svg class="i"><use href="#s-h"/></svg>我的最愛 <span class="nf">0</span></button><button type="button" class="p" data-do="rx"><svg class="i"><use href="#s-r"/></svg>交接單 <span class="nr">0</span></button></div></nav>
+<main class="w"><section id="list" aria-label="問題清單"></section><section id="pane"></section></main>
+<footer><div class="w">
+<div><h3>這些情況先停下來</h3><p>突然臉歪、一側沒力、講話不清、胸痛、昏倒、嗆到臉色發紫，立刻打 119。跌倒後劇痛或站不起來，不要硬拉。</p></div>
+<div><h3>先評估，再交接</h3><p>每個人的力氣、吞嚥、認知和皮膚狀況不同。第一次做移位、改變食物質地或拉伸關節前，請先由治療師或護理師評估。長照專線 1966，家庭照顧者關懷專線 0800-507272，福利諮詢 1957。</p></div>
+<div><h3>影片從哪裡來</h3><p id="abt"></p>
+<p><button type="button" class="lk" data-do="own">權利人聯絡、要求下架或更正</button></p></div>
+</div></footer>
+<div id="tabs" role="group" aria-label="主要功能"><button type="button" data-do="home"><svg class="i"><use href="#s-f"/></svg>找問題</button><button type="button" data-do="fav"><svg class="i"><use href="#s-h"/></svg><span>最愛 <span class="nf">0</span></span></button><button type="button" data-do="rx"><svg class="i"><use href="#s-r"/></svg><span>交接單 <span class="nr">0</span></span></button></div>
+<dialog id="rx" aria-labelledby="rxh"><header><img id="rximg" alt=""><h2 id="rxh"><span class="nb">生活復能</span><wbr><span class="nb">交接單</span></h2><button type="button" data-do="close">關閉</button></header>
+<div id="rb"><div id="out" role="status"></div><div class="fm"><label>交接單名稱<input id="r-t" maxlength="40"></label><label>交接給誰<select id="r-to"></select></label><label>練習頻率<input id="r-f" maxlength="60" placeholder="例如：每天 2 次，每段 5 下"></label><label>整體提醒<textarea id="r-n" rows="3" maxlength="300" placeholder="例如：坐穩再開始，手痠就休息"></textarea></label><label>交接的人<input id="r-b" maxlength="40" placeholder="例如：王小明 職能治療師"></label>
+<p class="src">網址裡會帶著這些文字，拿到網址的人都看得到。請不要寫全名、病歷號、診斷或電話。</p><div class="bts"><button type="button" data-do="tpl">存成範本</button><button type="button" data-do="text">複製 LINE 文字</button><button type="button" data-do="clr">清空</button></div><div id="rt"></div></div><div id="ri"></div></div>
+<footer><div class="bts"><button type="button" class="p" data-do="make">產生網址</button><button type="button" data-do="view">預覽對方畫面</button></div></footer></dialog>
+<div id="pt"></div>
+<script src="qr.js"></script><script src="data.js"></script>
+<script>{
+const T=v=>`https://i.ytimg.com/vi/${v}/${D.v[v].h}.jpg`,A=n=>`art/${n}.webp`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],D=window.DB,E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const EMBED=/^(localhost|127\.0\.0\.1)$|\.github\.io$/.test(location.hostname);
+const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),ic=(n,k='')=>`<svg class="i ${k}" aria-hidden="true"><use href="#s-${n}"/></svg>`;
+const GR=[['衰弱','衰弱長輩','還能自己做，但變吃力'],['失能','失能長輩','需要人協助或臥床'],['中風','中風長輩','一邊有力，一邊沒力'],['身障家庭','身障者的父母','教孩子自己來']];
+const ACT=[['吃','shi','吃喝與煮食'],['衣','yi','穿脫衣物'],['住','zhu','洗澡、清潔與家事'],['上廁所','la','上廁所'],['睡','shui','起床、翻身與睡眠'],['動','xing','起身、走路與移位'],['學習溝通','yu','學習、溝通與照護知識'],['外出休閒','le','外出、休閒與支持']];
+const HOT=[['衰弱',6,24,22.5,50],['失能',29,24,21.5,50],['中風',51,24,21,50],['身障家庭',72.5,24,22,50]];
+const HELP=['','他自己做','在旁邊看著','用說的提醒','幫一部分','需要兩個人'],TO=['','本人','家屬','照服員','外籍看護','老師或教保員','下一位專業人員'];
+const SYN={洗頭:'床上',便祕:'便秘',大便:'便秘 馬桶 尿布',小便:'尿',褥瘡:'壓瘡',流口水:'嘴歪 咀嚼',柺杖:'拐杖',復健:'復能',剪指甲:'指甲',內衣:'內衣 上衣',氣喘:'喘',自閉:'自閉症',腦麻:'腦性麻痺'};
+const TWN=v=>D.v[v].r==='台灣',place=v=>TWN(v)?'':D.v[v].co&&D.v[v].co!=='國外'?D.v[v].co+'影片':D.v[v].r?D.v[v].r+'影片':'';
+/* 專業備註：影片說法和現行做法不同的地方 */
+const noteHTML=v=>(v.n||[]).map(n=>`<div class="note"><b>專業備註${n.conf==='爭議'?'：各家做法不同':''}</b>${n.said?`<p>${EMBED&&n.s!=null?`<button type="button" data-at="${n.s}">${mm(n.s)}</button> `:n.s!=null?`${mm(n.s)} `:''}${E(n.said)}</p>`:''}<p><strong>${n.conf==='爭議'?'說明':'建議'}：</strong>${E(n.fix)}</p>${n.why?`<p class="src">${E(n.why)}</p>`:''}${n.url?`<p class="src">出處：<a href="${E(n.url)}" target="_blank" rel="noopener">${E(n.src||'連結')}</a></p>`:''}</div>`).join('');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const byQ={},byId={},byV={};for(const c of D.c){(byQ[c.q]??=[]).push(c);(byV[c.v]??=[]).push(c);byId[c.id]=c}
+const Q=D.q.filter(q=>byQ[q.id]),gName=g=>GR.find(x=>x[0]===g)[1],qt=c=>Q.find(q=>q.id===c.q).t;
+const url=c=>`https://www.youtube.com/watch?v=${c.v}&t=${c.s}s`;
+let gp=get('ltc-g','衰弱'),act='',stk='',cur=null,clip=null,term='',view='q',src=get('ltc-src','all');
+const okS=c=>src==='all'||(src==='tw')===TWN(c.v),inQ=q=>byQ[q.id].filter(okS),first=q=>inQ(q)[0]||byQ[q.id][0];
+const cnt=id=>{const n=byQ[id].filter(c=>TWN(c.v)).length;return[n,byQ[id].length-n]};
+let fav=get('ltc-fav',[]).filter(i=>byId[i]),tpl=get('ltc-tpl',[]);
+const blank=()=>({t:'生活復能交接單',to:'',f:'',n:'',by:get('ltc-by',''),items:[]});
+let rx=get('ltc-rx',null)||blank();
+rx.items=rx.items.filter(x=>byId[x.id]);
+const fresh=id=>({id,ks:byId[id].st.map((_,i)=>i)}),inRx=c=>rx.items.some(x=>x.id===c.id);
+function save(){put('ltc-fav',fav);put('ltc-rx',rx);put('ltc-tpl',tpl);$$('.nf').forEach(e=>e.textContent=fav.length);$$('.nr').forEach(e=>e.textContent=rx.items.length)}
+
+/* ---- 播放器：同一時間只有一個 ---- */
+let P=null,loop=false,slow=false,apiP=null;
+const api=()=>apiP??=new Promise((r,j)=>{if(window.YT?.Player)return r();window.onYouTubeIframeAPIReady=r;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{apiP=null;j()};document.head.append(s)});
+function kill(){if(!P)return;clearInterval(P.tm);try{P.yt?.destroy()}catch{}P=null;document.body.classList.remove('play')}
+async function play(box,c,at){
+ if(P?.box===box&&P.ok){P.fin=false;P.yt.seekTo(at??c.s,true);P.yt.playVideo();return}
+ kill();const me=P={box,c,ok:false,fin:false},scr=box.querySelector('.scr');document.body.classList.add('play');
+ const bad=()=>{scr.innerHTML=`<a class="go" href="${url(c)}" target="_blank" rel="noopener"><span>這裡無法播放，點這裡到 YouTube 看</span></a>`};
+ scr.innerHTML='<div class="yt"></div>';try{await api()}catch{return bad()}if(P!==me)return;
+ me.yt=new YT.Player(scr.firstChild,{host:'https://www.youtube-nocookie.com',videoId:c.v,playerVars:{autoplay:1,playsinline:1,rel:0,cc_load_policy:0,start:at??c.s},events:{onError:bad,
+  onReady:e=>{me.ok=true;e.target.setPlaybackRate(slow?.75:1);e.target.playVideo();me.tm=setInterval(()=>tick(me),250)},
+  onStateChange:e=>{if(e.data===0)end(me)}}})}
+function tick(me){const t=me.yt.getCurrentTime?.()??0;line(me.box,me.c,t);
+ if(t<me.c.e-1)me.fin=false;if(t>=me.c.e&&!me.fin)end(me)}
+function end(me){if(me.fin)return;if(loop){me.yt.seekTo(me.c.s,true);me.yt.playVideo();return}me.fin=true;me.yt.pauseVideo()}
+const TR=c=>(D.tr[c.v]||[]).filter((l,i,a)=>(a[i+1]?.[0]??1e9)>c.s&&l[0]<c.e);
+function line(box,c,t){const L=TR(c);if(!L.length)return;let k=-1;L.forEach((l,i)=>{if(l[0]<=t+.2)k=i});if(box.k===k)return;box.k=k;
+ const el=box.querySelector('.cap');el.innerHTML=k<0?'<small>還沒開始說話</small>':E(L[k][1]);
+ box.querySelectorAll('.tr div button').forEach((b,i)=>{b.classList.toggle('on',i===k);if(i===k){const d=b.parentNode;if(d.offsetParent)d.scrollTop=b.offsetTop-d.offsetTop-60}})}
+
+/* ---- 片段畫面（專業人員與對方共用） ---- */
+function clipHTML(c,pt){const v=D.v[c.v],L=TR(c),f=L.length>0,sil=D.sil.includes(c.v),pic='<svg aria-hidden="true"><use href="#s-p"/></svg>';
+ const reg=place(c.v);
+ return `<div class="now ${v.p?'v':'x'} ${f?'ft':''}"><div class="pl"><div class="scr" style="background-image:url(${T(c.v)})">${EMBED?`<button class="go" type="button" data-do="play">${pic}<span>播放 ${mm(c.s)} 到 ${mm(c.e)}</span></button>`:`<a class="go" href="${url(c)}" target="_blank" rel="noopener">${pic}<span>到 YouTube 從 ${mm(c.s)} 看</span></a>`}</div>${f?`<div class="cap">${EMBED?`<small>中文翻譯</small>播放後，這裡會跟著${sil?'畫面文字':'說話'}顯示中文`:`<small>中文翻譯</small>這個連結不能直接播放，請對照下方每句的秒數`}</div>`:''}</div>
+ <div class="info"><p class="tip">${v.p?'直式影片：手機直著拿，畫面最大。':'橫式影片：把手機轉橫，畫面更大。沒有跟著轉，請先關掉手機的直向鎖定。'}</p>
+ ${EMBED?`<div class="bts"><button type="button" data-do="again">從頭播這段</button><button type="button" data-do="loop" aria-pressed="${loop}">重複播放</button><button type="button" data-do="slow" aria-pressed="${slow}">放慢</button></div>`:''}
+ <h3>${E(v.t)}</h3><div class="tags"><span>${mm(c.s)} 到 ${mm(c.e)}，${c.e-c.s} 秒</span>${reg?`<span class="f">${reg}${f?'・有中文翻譯':''}</span>`:''}</div>
+ ${pt&&c.h?`<p class="help">協助程度：${HELP[c.h]}</p>`:''}${pt&&c.ks.length?`<div class="keys"><b>這次的關鍵處，做到就打勾</b>${c.ks.map((k,i)=>`<label><input type="checkbox" data-ck="${i}" ${(R.ck[R.k]||[]).includes(i)?'checked':''}><span>${E(k)}</span></label>`).join('')}</div>`:''}${c.m?`<p class="memo">${E(c.m)}</p>`:''}<p>${E(c.a)}</p>${c.st.length&&!(pt&&c.ks.length)?`<ol>${c.st.map(s=>`<li>${E(s)}</li>`).join('')}</ol>`:''}${v.view?`<p class="vw"><b>國外的做法</b>${E(v.view)}</p>`:''}${v.w?`<p class="warn">${E(v.w)}</p>`:''}${noteHTML(v)}
+ ${pt?'':`<div class="bts a"><button type="button" class="${inRx(c)?'':'p'}" data-rx="${c.id}" aria-pressed="${inRx(c)}">${ic('r')}${inRx(c)?'已在交接單':'加入交接單'}</button>${favB(c)}<button type="button" class="mo" data-do="rx">交接單 <span class="nr">${rx.items.length}</span></button></div>`}
+ ${f?`<details class="tr" ${EMBED?'':'open'}><summary>這段的中文翻譯（${L.length} 句，非官方）</summary><div>${L.map(l=>`<button type="button" ${EMBED?`data-at="${l[0]}"`:'disabled style="opacity:1"'}><b>${mm(Math.floor(l[0]))}</b><span>${E(l[1])}</span></button>`).join('')}</div></details>`:''}
+ <div><a class="b" href="${url(c)}" target="_blank" rel="noopener">在 YouTube 開啟</a>${f?'<p class="src">翻譯由本站提供，不是原頻道的字幕；YouTube 上看不到。</p>':''}</div>
+ <p class="src">${E(v.ch)}${v.sp&&v.sp!=='不明'?'・示範者：'+E(v.sp):''}${/左|右/.test(v.sd)?'・'+E(v.sd)+'側偏癱示範':''}・${v.sh?'Shorts':'短片'} ${mm(v.d)}</p></div></div>`}
+const favB=c=>`<button type="button" data-fav="${c.id}" aria-pressed="${fav.includes(c.id)}">${ic('h','h')}${fav.includes(c.id)?'已收藏':'收藏'}</button>`;
+const card=x=>`<div class="cd ${clip===x?'on':''}"><button class="m" type="button" data-i="${x.id}"><i style="background-image:url(${T(x.v)})"></i><span>${E(D.v[x.v].t)}<small>${mm(x.s)} 到 ${mm(x.e)}${place(x.v)?'・'+place(x.v):''}${D.v[x.v].n?'・<em>有專業備註</em>':''}</small></span></button><div><button type="button" data-rx="${x.id}" aria-pressed="${inRx(x)}">${ic('r')}${inRx(x)?'已加入':'交接'}</button><button type="button" data-fav="${x.id}" aria-pressed="${fav.includes(x.id)}">${ic('h','h')}收藏</button></div></div>`;
+
+/* ---- 找問題 ---- */
+const base=()=>Q.filter(q=>q.g===gp&&inQ(q).length);
+function hits(){if(!term)return base().filter(q=>(!act||q.act===act)&&(!stk||q.k===stk));
+ const ws=term.toLowerCase().split(/\s+/).flatMap(w=>[w,...(SYN[w]||'').split(' ')]).filter(Boolean);
+ return Q.filter(q=>inQ(q).length&&ws.some(w=>(q.t+q.k+byQ[q.id].map(c=>c.a+c.st.join('')+D.v[c.v].t).join('')).toLowerCase().includes(w))).sort((a,b)=>(b.g===gp)-(a.g===gp)||ws.some(w=>b.t.includes(w))-ws.some(w=>a.t.includes(w)))}
+function drawCats(){const b=base(),ks=[...new Set(b.filter(q=>!act||q.act===act).map(q=>q.k))];if(stk&&!ks.includes(stk))stk='';
+ $$('#gs button').forEach(e=>e.setAttribute('aria-pressed',view==='q'&&e.dataset.g===gp));$$('.book button').forEach(e=>e.classList.toggle('on',e.dataset.g===gp));
+ $$('.grp button').forEach(e=>{e.setAttribute('aria-pressed',e.dataset.c===act);e.disabled=!b.some(q=>q.act===e.dataset.c)});
+ $('#ks').innerHTML='<b>卡在哪裡？</b>'+['',...ks].map(k=>`<button type="button" data-k="${k}" aria-pressed="${stk===k}">${k||'全部'}</button>`).join('')}
+function drawList(){drawCats();const h=hits(),now=[gName(gp),act&&ACT.find(a=>a[0]===act)[2],stk].filter(Boolean).join('・');
+ if(view==='fav')$('#list').innerHTML=`<h2>我的最愛</h2>${fav.length?`<button type="button" class="p" data-do="allfav" style="justify-content:center">全部加入交接單</button>${fav.map(i=>card(byId[i])).join('')}`:'<p>還沒有收藏。看到不錯的片段，按愛心就會留在這裡，下次交接可以直接用。</p>'}<p class="src">最愛、交接草稿和範本都存在這個瀏覽器。換手機或電腦不會跟著過去。</p>`;
+ else $('#list').innerHTML=`<h2>${term?'找到 '+h.length+' 個問題':E(now)}</h2><div class="seg" role="group" aria-label="影片來源">${[['all','全部'],['tw','台灣'],['fo','國外']].map(([k,l])=>`<button type="button" data-src="${k}" aria-pressed="${src===k}">${l}</button>`).join('')}</div>`+(h.map(q=>`<button type="button" data-q="${q.id}" aria-current="${q.id===cur}"><span>${term?`<small style="margin:0">${gName(q.g)}</small><br>`:''}${E(q.t)}</span><small>${(([a,b])=>src==='tw'?a+' 段':src==='fo'?b+' 段':`台灣 ${a}・國外 ${b}`)(cnt(q.id))}</small></button>`).join('')||'<p>這個組合還沒有影片。把「卡在哪裡」改成全部，或換一個活動。</p>');
+ $$('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.do===(view==='fav'?'fav':'home')));return h}
+function drawPane(){kill();const q=Q.find(x=>x.id===cur);if(!q)return;const cs=byQ[cur],tw=TWN(clip.v),G=[[true,'台灣'],[false,'國外']].map(([t,l])=>[t,l,cs.filter(c=>TWN(c.v)===t)]),same=byV[clip.v].filter(x=>x!==clip&&x.q!==cur);
+ $('#pane').innerHTML=`<button class="back" type="button" data-do="back">回到清單</button><div><p class="src">${gName(q.g)}・卡在：${E(q.k)}</p><h2>${E(q.t)}</h2></div><div class="seg" role="group" aria-label="切換台灣或國外影片">${G.map(([t,l,a])=>`<button type="button" ${a.length?`data-i="${(t===tw?clip:a[0]).id}"`:'disabled'} aria-pressed="${t===tw}">${l}影片 ${a.length} 段</button>`).join('')}</div>${clipHTML(clip)}
+ ${G.sort((a,b)=>(b[0]===tw)-(a[0]===tw)).map(([t,l,a])=>a.length?`<h3>${l}影片 ${a.length} 段</h3><div class="more">${a.map(card).join('')}</div>`:'').join('')}
+ ${same.length?`<h3>同一支影片，還回答了</h3><div class="more">${same.map(x=>card(x).replace(E(D.v[x.v].t),E(qt(x)))).join('')}</div>`:''}`}
+function pick(c){clip=c;cur=c.q;drawList();drawPane()}
+function open(c,push=true){const was=document.body.classList.contains('det');pick(c);document.body.classList.add('det');if(push)history[was&&history.state?.d?'replaceState':'pushState']({d:1},'','#'+c.q+'-c'+c.id);
+ if(innerWidth<=900)scrollTo({top:0,behavior:'instant'});else if($('#pane').getBoundingClientRect().top<0||$('#pane').getBoundingClientRect().top>innerHeight*.6)$('main').scrollIntoView({block:'start'})}
+function home(){document.body.classList.remove('det');if(innerWidth<=900)kill();drawList()}
+function show(){view='q';term='';$('#find').value='';home();const h=drawList();if(innerWidth>900&&h[0]&&!h.some(q=>q.id===cur))pick(first(h[0]))}
+function setG(g){gp=g;put('ltc-g',g);act='';stk='';show()}
+
+/* ---- 交接單 ---- */
+const pt=s=>{const m=/^\s*(?:(\d+):)?(\d{1,3})\s*$/.exec(s);return m?(+m[1]||0)*60+ +m[2]:NaN};
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt())));
+const today=()=>new Date().toLocaleDateString('sv');
+const pack=()=>[1,rx.t,rx.f,rx.n,rx.by,today(),rx.items.map(x=>{const a=[x.id,x.s??0,x.e??0,x.m||'',x.h||0,(x.ks||[]).reduce((n,i)=>n|1<<i,0)];while(a.length>1&&!a[a.length-1])a.pop();return a}),TO.indexOf(rx.to||'')];
+function real(id,s,e,m,h,ks){const b=byId[id];if(!b)return null;const d=D.v[b.v].d;s=Number.isFinite(+s)&&+s>=0?Math.floor(+s):b.s;e=Number.isFinite(+e)&&+e>0?Math.floor(+e):b.e;e=Math.min(e,d);if(e<=s){s=b.s;e=b.e}return{...b,s,e,m:String(m||'').slice(0,200),h:HELP[h]?+h:0,ks:b.st.filter((_,i)=>ks>>i&1)}}
+const live=x=>real(x.id,x.s??byId[x.id].s,x.e??byId[x.id].e,x.m,x.h|0,(x.ks||[]).reduce((n,i)=>n|1<<i,0));
+function drawRx(){$('#r-t').value=rx.t;$('#r-f').value=rx.f;$('#r-n').value=rx.n;$('#r-b').value=rx.by;$('#r-to').innerHTML=TO.map(t=>`<option value="${t}" ${t===(rx.to||'')?'selected':''}>${t||'請選擇'}</option>`).join('');$('#out').innerHTML='';
+ $('#ri').innerHTML=rx.items.map((x,k)=>{const c=live(x);return `<div class="it" data-k="${k}"><i style="background-image:url(${T(c.v)})"></i><div><b>${k+1}. ${E(qt(c))}</b><p class="src">${E(D.v[c.v].t)}</p></div><div class="mv"><button type="button" data-mv="-1" aria-label="往前移" ${k?'':'disabled'}>↑</button><button type="button" data-mv="1" aria-label="往後移" ${k<rx.items.length-1?'':'disabled'}>↓</button></div>
+ <div class="ed"><label>從<input data-f="s" inputmode="numeric" value="${mm(c.s)}"></label><label>到<input data-f="e" inputmode="numeric" value="${mm(c.e)}"></label><label>協助程度<select data-f="h">${HELP.map((t,i)=>`<option value="${i}" ${i===(x.h|0)?'selected':''}>${t||'未指定'}</option>`).join('')}</select></label><label>這段怎麼做<input data-f="m" maxlength="200" value="${E(x.m||'')}" placeholder="例如：先讓他自己拉到膝蓋，再幫忙"></label></div>${byId[x.id].st.length?`<fieldset><legend>這次要交接的關鍵處，不需要的取消勾選</legend>${byId[x.id].st.map((t,i)=>`<label><input type="checkbox" data-ks="${i}" ${(x.ks||[]).includes(i)?'checked':''}><span>${E(t)}</span></label>`).join('')}</fieldset>`:''}<button type="button" data-rm="${k}" style="grid-column:1/-1;justify-self:start">移除這段</button></div>`}).join('')||`<p>交接單還是空的。先關閉這個視窗，看到適合的片段就按「加入交接單」。</p>${fav.length?'<button type="button" data-do="allfav" style="justify-self:start">從我的最愛全部加入</button>':''}`;
+ $('#rt').innerHTML=tpl.length?`<h3 style="margin-bottom:6px">我的範本</h3><div style="display:grid;gap:6px">${tpl.map((t,k)=>`<div class="tpl"><button type="button" data-use="${k}">${E(t.t)}（${t.items.length} 段）</button><button type="button" data-del="${k}" aria-label="刪除範本 ${E(t.t)}">刪除</button></div>`).join('')}</div>`:''}
+const up=()=>{$('#rb').scrollTop=0},say=h=>{$('#out').innerHTML=`<p>${h}</p>`;up()};
+async function clip2(s,ok){try{await navigator.clipboard.writeText(s);say(ok)}catch{$('#out').innerHTML='<p>這個瀏覽器不能自動複製，請長按下面的文字複製。</p><textarea readonly rows="4"></textarea>';const t=$('#out textarea');t.value=s;t.select();up()}}
+const chk=()=>{if(!rx.items.length){say('先加入至少一個片段。');return false}if($('#ri [aria-invalid=true]')){say('有片段的時間需要修改：請寫成 0:12 這種格式，結束要比開始晚。');return false}return true};
+const lines=()=>`${rx.t}\n${rx.to?'交接給：'+rx.to+'\n':''}${rx.f?'練習頻率：'+rx.f+'\n':''}${rx.n?rx.n+'\n':''}\n`+rx.items.map((x,i)=>{const c=live(x);return `${i+1}. ${qt(c)}\n看 ${mm(c.s)} 到 ${mm(c.e)}：${url(c)}${x.h?'\n協助程度：'+HELP[x.h]:''}${c.ks.map(k=>'\n關鍵處：'+k).join('')}${x.m?'\n做法：'+x.m:''}${D.v[c.v].w?'\n提醒：'+D.v[c.v].w:''}${(D.v[c.v].n||[]).map(n=>'\n專業備註：'+n.fix).join('')}`}).join('\n\n')+`\n\n第一次練習前，請先和治療師確認。疼痛或頭暈就停下來。${rx.by?'\n交接的人：'+rx.by:''}`;
+async function make(){if(!chk())return;
+ if(!EMBED)return say('目前是私人預覽，對方打不開這裡的網址。網頁公開以後，這個按鈕就會產生交接網址和 QR code。現在可以先用「預覽對方畫面」看樣子，或用「複製 LINE 文字」傳 YouTube 連結（YouTube 上沒有中文翻譯）。');
+ const u=location.origin+location.pathname+'#rx-'+enc(pack());await clip2(u,'網址已複製，可以直接貼到 LINE。');
+ let q='<p>內容比較長，QR code 會太密，請直接傳網址。</p>';if(u.length<900){const g=qrcode(0,'L');g.addData(u);g.make();q=g.createSvgTag({cellSize:4,margin:12,scalable:true})}
+ $('#out').insertAdjacentHTML('beforeend',`<div class="qr">${q}<div><p>對方用手機掃，就會打開練習頁。</p><a class="b" href="${u}" target="_blank" rel="noopener">打開練習頁</a></div></div>`)}
+function toggleRx(id){const k=rx.items.findIndex(x=>x.id===id);k<0?rx.items.push(fresh(id)):rx.items.splice(k,1);save();redraw(id)}
+function toggleFav(id){fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];save();redraw(id);if(view==='fav')drawList()}
+/* 只換按鈕，不重畫播放中的影片 */
+function redraw(id){const c=byId[id],r=inRx(c),f=fav.includes(id);$$(`[data-rx="${id}"]`).forEach(b=>{const big=b.closest('.a');b.setAttribute('aria-pressed',r);if(big)b.classList.toggle('p',!r);b.innerHTML=ic('r')+(big?(r?'已在交接單':'加入交接單'):(r?'已加入':'交接'))});$$(`[data-fav="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',f);b.innerHTML=ic('h','h')+(b.closest('.a')?(f?'已收藏':'收藏'):'收藏')})}
+
+/* ---- 對方練習頁 ---- */
+let R=null;
+function client(p,preview){if(!Array.isArray(p)||p[0]!==1||!Array.isArray(p[6]))throw 0;
+ const it=p[6].slice(0,60).map(a=>Array.isArray(a)?real(a[0],a[2]?a[1]:undefined,a[2]||undefined,a[3],a[4]|0,a[5]|0):null);
+ R={t:String(p[1]||'生活復能交接單'),f:String(p[2]||''),n:String(p[3]||''),by:String(p[4]||''),to:TO[p[7]|0]||'',d:String(p[5]||''),items:it.filter(Boolean),miss:it.filter(x=>!x).length,k:0,preview};
+ let h=0;for(const ch of JSON.stringify(p))h=(h*31+ch.codePointAt())|0;R.key='ltc-done-'+h;const o=get(R.key,{});R.done=o.d===today()?o.l:[];R.ck=o.d===today()&&o.c||{};const n=R.items.findIndex((_,i)=>!R.done.includes(i));R.k=n<0?0:n;
+ kill();document.body.classList.add('pt');if($('#rx').open)$('#rx').close();document.title=R.t;drawPt();scrollTo({top:0,behavior:'instant'});if(EMBED)api().catch(()=>{})}
+function drawPt(){kill();const c=R.items[R.k],n=R.items.length,d=R.done.length;
+ $('#pt').innerHTML=`${R.preview?'<div class="w" style="padding-block:10px;background:var(--sun)"><button type="button" data-do="unview">結束預覽，回到編輯</button></div>':''}<div class="hd"><div class="w"><div><div><h1 style="font-size:clamp(27px,4vw,44px)">${E(R.t)}</h1>${R.f?`<p><b>${E(R.f)}</b></p>`:''}${R.n?`<p style="white-space:pre-wrap">${E(R.n)}</p>`:''}<p class="src">${[R.to&&'交接給：'+E(R.to),R.by&&'交接的人：'+E(R.by),E(R.d)].filter(Boolean).join('・')}</p></div></div><img src="${A('rx')}" alt=""></div></div>
+ ${c?`<div class="w gd"><div><p style="margin-bottom:6px"><b>今天完成 ${d}／${n} 段</b></p><div class="bar" style="margin-bottom:12px"><i style="width:${d/n*100}%"></i></div><div id="pl">${R.items.map((x,i)=>`<button type="button" data-go="${i}" class="${R.done.includes(i)?'dn':''}" aria-current="${i===R.k}"><b>${R.done.includes(i)?'✓':i+1}</b><span>${E(qt(x))}<small>${E(D.v[x.v].t)}</small></span></button>`).join('')}</div>${R.miss?`<p class="src">有 ${R.miss} 段影片已經下架，請和交接的人確認。</p>`:''}</div>
+ <div class="st" id="st"><h2><small style="display:block;color:var(--coral);font-size:19px">第 ${R.k+1} 段</small>${E(qt(c))}</h2>${clipHTML(c,true)}<p class="warn">這是練習參考，不能取代醫師或治療師的指示。疼痛、頭暈、喘不過氣就停下來。突然臉歪、手腳無力、講話不清，立刻打 119。</p>
+ <div class="fin">${R.k?'<button type="button" data-do="prev">上一段</button>':''}<button type="button" class="p" data-do="done">${R.done.includes(R.k)?(R.k<n-1?'下一段':'今天都完成了'):(R.k<n-1?'做完了，下一段':'做完了')}</button></div></div></div>`:'<div class="w" style="padding-block:30px"><p>這份交接單裡沒有可以播放的片段，請和交接的人確認網址。</p></div>'}`}
+function step(k){R.k=k;drawPt();$('#st').scrollIntoView({block:'start',behavior:'instant'})}
+function leavePt(){kill();document.body.classList.remove('pt');document.title='長照生活復能影片庫';R=null}
+
+/* ---- 操作 ---- */
+const DO={
+ play:b=>play(b.closest('.now'),active()),again:b=>play(b.closest('.now'),active()),
+ loop:b=>{loop=!loop;b.setAttribute('aria-pressed',loop)},slow:b=>{slow=!slow;b.setAttribute('aria-pressed',slow);if(P?.ok)P.yt.setPlaybackRate(slow?.75:1)},
+ home(){view='q';home();scrollTo({top:0});if(location.hash)history.pushState(null,'',location.pathname+location.search)},
+ fav(){view='fav';home();$('#list').scrollIntoView({block:'start'})},
+ back(){if(history.state?.d)history.back();else{home();history.replaceState(null,'',location.pathname+location.search)}},
+ rx(){drawRx();$('#rx').showModal()},close(){$('#rx').close()},make,
+ view(){if(chk())client(pack(),true)},unview(){leavePt();DO.rx()},
+ own(){window.openReport?openReport({type:'其他',item:clip?clip.v:'',itemName:'權利人聯絡：要求下架或更正'+(clip?'／'+D.v[clip.v].t:'')}):say('聯絡表單還沒載入，請稍後再按一次。')},
+ text(){if(chk())clip2(lines(),'文字已複製，可以貼到 LINE。這個版本會連到 YouTube，國外影片在 YouTube 上沒有中文翻譯。')},
+ tpl(){if(!chk())return;const t=structuredClone(rx),k=tpl.findIndex(x=>x.t===t.t);k<0?tpl.push(t):tpl[k]=t;save();drawRx();say(`已存成範本「${E(rx.t)}」。`)},
+ clr(){const o=rx;rx=blank();rx.by=o.by;save();drawRx();drawPane();$('#out').innerHTML='<p>已清空。<button type="button" id="undo">復原</button></p>';$('#undo').onclick=()=>{rx=o;save();drawRx();drawPane()}},
+ allfav(){for(const i of fav)if(!rx.items.some(x=>x.id===i))rx.items.push(fresh(i));save();fav.forEach(redraw);drawRx();if(!$('#rx').open)$('#rx').showModal()},
+ prev(){step(R.k-1)},
+ done(){if(!R.done.includes(R.k)){R.done.push(R.k);put(R.key,{d:today(),l:R.done,c:R.ck})}if(R.k<R.items.length-1)step(R.k+1);else{drawPt();scrollTo({top:0})}}};
+const active=()=>R?R.items[R.k]:clip;
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.do)DO[d.do](t);
+ else if(d.g){setG(d.g);if(t.closest('.book'))$('#cats').scrollIntoView({block:'start'})}
+ else if(d.k!=null&&t.closest('#ks')){stk=d.k;show()}
+ else if(d.c){act=act===d.c?'':d.c;stk='';show()}
+ else if(d.src){src=d.src;put('ltc-src',src);const h=drawList();if(innerWidth>900&&h[0]&&!okS(clip))pick(first(h.find(q=>q.id===cur)||h[0]))}
+ else if(d.q)open(first({id:d.q}));else if(d.i)open(byId[d.i]);
+ else if(d.rx)toggleRx(+d.rx);else if(d.fav)toggleFav(+d.fav);
+ else if(d.at)play(t.closest('.now'),active(),+d.at);
+ else if(d.go)step(+d.go);
+ else if(d.mv){const k=+t.closest('.it').dataset.k,n=k+ +d.mv;[rx.items[k],rx.items[n]]=[rx.items[n],rx.items[k]];save();drawRx()}
+ else if(d.rm){const x=rx.items.splice(+d.rm,1)[0];save();drawRx();redraw(x.id)}
+ else if(d.use){rx=structuredClone(tpl[+d.use]);rx.items=rx.items.filter(x=>byId[x.id]);save();drawRx();drawPane()}
+ else if(d.del){tpl.splice(+d.del,1);save();drawRx()}});
+$('#rx').addEventListener('input',e=>{const f={'r-t':'t','r-f':'f','r-n':'n','r-b':'by','r-to':'to'}[e.target.id];if(f){rx[f]=e.target.value;if(f==='by')put('ltc-by',rx.by)}
+ else if(e.target.dataset.ks){const x=rx.items[+e.target.closest('.it').dataset.k],i=+e.target.dataset.ks;x.ks=(x.ks||[]).filter(n=>n!==i);if(e.target.checked)x.ks.push(i)}
+ else if(e.target.dataset.f){const w=e.target.closest('.it'),x=rx.items[+w.dataset.k],b=byId[x.id];if(e.target.dataset.f==='m')x.m=e.target.value;else if(e.target.dataset.f==='h')x.h=+e.target.value;else{const[si,ei]=w.querySelectorAll('[data-f=s],[data-f=e]'),s=pt(si.value),n=pt(ei.value),ok=s>=0&&n>s&&n<=D.v[b.v].d;si.setAttribute('aria-invalid',!ok);ei.setAttribute('aria-invalid',!ok);if(ok){delete x.s;delete x.e;if(s!==b.s||n!==b.e){x.s=s;x.e=n}}}}save()});
+$('#pt').addEventListener('change',e=>{if(!e.target.dataset.ck)return;const i=+e.target.dataset.ck,a=(R.ck[R.k]||[]).filter(n=>n!==i);if(e.target.checked)a.push(i);R.ck[R.k]=a;put(R.key,{d:today(),l:R.done,c:R.ck})});
+$('#find').addEventListener('input',e=>{term=e.target.value.trim();view='q';const h=drawList();if(innerWidth>900&&term&&h[0]&&!h.some(q=>q.id===cur))pick(first(h[0]))});
+
+/* 手機轉向時，把播放中的影片對齊畫面 */
+matchMedia('(orientation:landscape)').addEventListener('change',()=>setTimeout(()=>{if(P&&innerWidth<1000)scrollTo({top:P.box.querySelector('.pl').getBoundingClientRect().top+scrollY-(innerWidth>innerHeight?0:90),behavior:'instant'})},250));
+/* ---- 開始 ---- */
+$('#bk').innerHTML=`<img src="${A('hero')}" alt="紙雕立體書：客廳裡扶著助行器的長輩、臥室裡照服員協助長輩坐起、餐桌前用一隻手吃飯的長輩、玄關前教孩子穿鞋的父母">`+HOT.map(([g,x,y,w,h])=>`<button type="button" data-g="${g}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" aria-label="${gName(g)}"><span>${g.length>2?g:gName(g)}</span></button>`).join('');
+$('#gs').innerHTML=GR.map(([g,n,d])=>`<button type="button" data-g="${g}">${n}<small>${d}</small></button>`).join('');
+$('.grp').innerHTML=ACT.map(([c,a])=>`<button type="button" data-c="${c}"><img src="${A(a)}" alt=""><b>${c}</b></button>`).join('');$('#rximg').src=A('rx');
+const V=Object.values(D.v),nt=Object.keys(D.tr).length;
+$('#abt').textContent=`收錄 ${Q.length} 個生活問題、${D.c.length} 個片段，來自 ${V.length} 支 YouTube 公開影片，其中國外 ${V.filter(v=>v.r!=='台灣').length} 支；${nt} 支外語影片附繁體中文翻譯。說法或動作和現行做法不同的影片，會加上專業備註和出處。影片與縮圖都由 YouTube 直接播放和顯示，版權屬原頻道。中文翻譯只涵蓋本站選用的片段，是方便理解的非官方翻譯，不是原頻道提供。本站免費公開、不營利；權利人如不同意收錄或翻譯，請按下方按鈕，收到後會移除。秒數、重點和翻譯由 AI 整理，尚待職能治療師逐支確認（${D.date} 整理）。`;
+function route(){const h=location.hash.slice(1);if(h.startsWith('rx-')){try{client(dec(h.slice(3)))}catch{document.body.classList.add('pt');$('#pt').innerHTML='<div class="w" style="padding-block:40px;display:grid;gap:14px"><h1>這個交接網址不完整</h1><p>可能是複製時少了一段。請交接的人重新傳一次網址。</p></div>'}return true}
+ if(R||document.body.classList.contains('pt'))leavePt();const m=/^([a-z-]+?)(?:-c(\d+))?$/.exec(h),q=m&&Q.find(x=>x.id===m[1]);
+ if(q){if(q.g!==gp&&!term){gp=q.g;act=stk=''}const c=byId[m[2]];open(c&&c.q===q.id?c:byQ[q.id][0],false);return true}home();return false}
+if(EMBED){const r=document.createElement('script');r.src='https://mattsue1003.github.io/oth-report-button/report.js';r.dataset.site='長照生活復能影片庫';r.dataset.color='#2b4170';r.onload=()=>document.querySelector('[data-oth-report]')?.shadowRoot?.querySelector('.fab')?.remove();document.body.append(r)}else $('[data-do=own]').parentNode.remove();
+save();if(!route())pick(first(drawList()[0]||Q[0]));addEventListener('popstate',route);addEventListener('hashchange',route);
+}</script></body></html>
