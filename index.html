@@ -2,8 +2,8 @@
 <html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>長照生活復能影片庫</title>
-<meta name="claude:search" content="長照服務對象的生活復能影片庫：衰弱長輩、失能長輩、中風長輩，以及身心障礙者的父母。先選對象，再選活動和卡在哪裡，挑影片片段和關鍵處，組成一個網址，交接給家屬、照服員或本人跟著做。畫面是米白色的紙雕立體書插圖。">
-<meta property="og:title" content="長照生活復能影片庫"><meta property="og:description" content="挑出影片裡的關鍵處，組成一個網址，交接給家屬、照服員或本人。">
+<meta name="claude:search" content="開立復能處方箋：生活活動影片加上肌力運動。長照服務對象的生活復能影片庫：衰弱長輩、失能長輩、中風長輩，以及身心障礙者的父母。先選對象，再選活動和卡在哪裡，挑影片片段和關鍵處，組成一個網址，傳給家屬、照服員或本人跟著做。畫面是米白色的紙雕立體書插圖。">
+<meta property="og:title" content="長照生活復能影片庫"><meta property="og:description" content="把生活活動影片和肌力運動開成一份復能處方箋，用一個網址傳給本人、家屬或照服員。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +56,19 @@ input[type=checkbox]{width:24px;min-height:24px;height:24px;margin:2px 0 0;paddi
 .it fieldset{grid-column:1/-1;border:1px solid var(--line);border-radius:8px;padding:6px 12px 10px;margin:0;display:grid;gap:2px}.it legend{font-weight:700;font-size:15px;padding:0 5px}.it fieldset label{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:5px 0;font-size:16px;cursor:pointer}
 select{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 10px;font:inherit;font-size:16px;min-height:46px;color:var(--ink)}
 .help{justify-self:start;background:var(--navy);color:#fff;font-weight:700;border-radius:6px;padding:4px 12px}
+
+/* 運動 */
+#md{grid-auto-columns:1fr;max-width:460px;width:100%}#md button{font-size:18px;min-height:50px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.chips b{margin-right:4px}.chips button{border-radius:23px;min-height:44px}
+body.mm #gs{display:none}body:not(.mm) .chips.m{display:none}body.mm .grp img{object-fit:contain;background:#fff;aspect-ratio:1/.8}
+.mvp{display:grid;gap:10px}.fr{position:relative;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:480/648;width:100%}
+.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.fr[data-v="1"] img:first-child,.fr[data-v="0"] img:last-child{opacity:0}
+.fr[data-v="2"] img:last-child{animation:mv 4s infinite}@keyframes mv{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
+.mvn{grid-template-columns:minmax(260px,360px) minmax(0,1fr)}
+.dose{background:var(--navy2);border-radius:10px;padding:10px 14px;font-weight:700;font-size:20px}.dose small{display:block;font-size:14px;color:var(--navy)}
+.kd{background:var(--navy2);color:#20385f;font-size:14px;font-weight:700;border-radius:5px;padding:1px 8px;margin-right:6px;white-space:nowrap}.kd.x{background:#fbeccb;color:#604408}
+#list>button.mb{justify-content:flex-start;gap:11px;padding:7px 12px 7px 7px}#list>button.mb img{width:54px;height:62px;object-fit:contain;background:#fff;border-radius:6px;flex:none}#list>button.mb small{display:block;margin:0;white-space:normal}
+.cd i.z,.it>i.z{background-size:contain;background-repeat:no-repeat;background-color:#fff}
 
 /* 工具列 */
 nav{position:sticky;top:0;z-index:6;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
@@ -159,9 +172,10 @@ body.pt>:not(#pt):not(script){display:none!important}body.pt #pt{display:block}
  .now,.now.v{grid-template-columns:minmax(0,1fr);gap:14px}
  .pl,.v .pl{width:auto;margin-inline:-16px;border-radius:0}
  .v .scr{aspect-ratio:auto;height:66vh;height:66svh}.v.ft .scr{height:60vh;height:60svh}
- .x .pl{position:sticky;top:0;z-index:4}
+ .x .pl{position:sticky;top:0;z-index:4}.it .ed.m label{grid-column:1/-1}
  .cap{font-size:20px;min-height:82px}
  .tip{display:block}
+ .mvn{grid-template-columns:minmax(0,1fr)}.mvn .fr{height:46svh;aspect-ratio:auto}#md{max-width:none}.chips.m{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 4px;scrollbar-width:none}.chips.m>*{flex:none}
  body.det #tabs{display:none}.info .bts.a{position:fixed;inset:auto 0 0;z-index:8;flex-wrap:nowrap;background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}.bts.a button{min-height:50px;padding-inline:11px}.bts.a [data-rx]{flex:1}.bts.a .mo{display:inline-flex}
  dialog{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;margin:0}
  #rb{grid-template-columns:minmax(0,1fr);padding:14px 16px}#rx header{padding:8px 16px}#rx header img{width:62px;height:50px}#rx footer{padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
@@ -182,7 +196,7 @@ body.pt>:not(#pt):not(script){display:none!important}body.pt #pt{display:block}
  dialog{grid-template-rows:auto 1fr auto}#rx header img{display:none}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.fr[data-v="2"] img:last-child{animation-timing-function:step-end}}
 footer .lk{background:none;border:0;padding:8px 0;min-height:44px;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -193,28 +207,28 @@ footer .lk{background:none;border:0;padding:8px 0;min-height:44px;font:inherit;f
 </defs></svg>
 <div id="top"><div class="w"><div class="tx">
 <h1><span class="nb">長照生活</span><wbr><span class="nb">復能影片庫</span></h1>
-<p>先想他卡在哪裡，再找怎麼做。把影片的關鍵處挑出來，用一個網址交接給接手的人。</p>
-<ol><li><b>1</b>選對象，再選活動和卡住的地方</li><li><b>2</b>看片段，放進交接單，勾出關鍵處</li><li><b>3</b>產生網址，交給家屬、照服員或本人</li></ol>
+<p>先想他卡在哪裡，再找怎麼做。生活活動和肌力運動可以開在同一份復能處方箋，用一個網址傳給對方。</p>
+<ol><li><b>1</b>選生活活動或肌力運動</li><li><b>2</b>加入處方箋，勾出關鍵處、寫次數</li><li><b>3</b>產生網址，傳給本人、家屬或照服員</li></ol>
 </div><div class="book" role="group" aria-label="立體書，點人物選對象"><div id="bk"></div></div></div></div>
-<section id="cats" aria-label="分類"><div class="w"><div id="gs" role="group" aria-label="選對象"></div><div class="grp on" role="group" aria-label="選活動"></div><div id="ks" role="group" aria-label="卡在哪裡"></div></div></section>
-<nav aria-label="搜尋與工具"><div class="w"><label><input id="find" type="search" placeholder="搜尋：襪子、喘、刷牙、移位…" aria-label="搜尋問題或影片"></label>
-<button type="button" data-do="fav"><svg class="i"><use href="#s-h"/></svg>我的最愛 <span class="nf">0</span></button><button type="button" class="p" data-do="rx"><svg class="i"><use href="#s-r"/></svg>交接單 <span class="nr">0</span></button></div></nav>
+<section id="cats" aria-label="分類"><div class="w"><div class="seg" id="md" role="group" aria-label="要開活動還是運動"><button type="button" data-md="a">生活活動</button><button type="button" data-md="m">肌力運動</button></div><div id="gs" role="group" aria-label="選對象"></div><div class="grp on" role="group" aria-label="選活動"></div><div id="ks" role="group" aria-label="卡在哪裡"></div><div class="chips m" id="mf1" role="group" aria-label="姿勢與難度"></div><div class="chips m" id="mf2" role="group" aria-label="器材"></div></div></section>
+<nav aria-label="搜尋與工具"><div class="w"><label><input id="find" type="search" placeholder="搜尋：襪子、喘、坐到站、彈力帶…" aria-label="搜尋問題、影片或運動"></label>
+<button type="button" data-do="fav"><svg class="i"><use href="#s-h"/></svg>我的最愛 <span class="nf">0</span></button><button type="button" class="p" data-do="rx"><svg class="i"><use href="#s-r"/></svg>處方箋 <span class="nr">0</span></button></div></nav>
 <main class="w"><section id="list" aria-label="問題清單"></section><section id="pane"></section></main>
 <footer><div class="w">
 <div><h3>這些情況先停下來</h3><p>突然臉歪、一側沒力、講話不清、胸痛、昏倒、嗆到臉色發紫，立刻打 119。跌倒後劇痛或站不起來，不要硬拉。</p></div>
-<div><h3>先評估，再交接</h3><p>每個人的力氣、吞嚥、認知和皮膚狀況不同。第一次做移位、改變食物質地或拉伸關節前，請先由治療師或護理師評估。長照專線 1966，家庭照顧者關懷專線 0800-507272，福利諮詢 1957。</p></div>
+<div><h3>先評估，再開立</h3><p>每個人的力氣、吞嚥、認知和皮膚狀況不同。第一次做移位、肌力運動、改變食物質地或拉伸關節前，請先由治療師或護理師評估。長照專線 1966，家庭照顧者關懷專線 0800-507272，福利諮詢 1957。</p></div>
 <div><h3>影片從哪裡來</h3><p id="abt"></p>
 <p><button type="button" class="lk" data-do="own">權利人聯絡、要求下架或更正</button></p></div>
 </div></footer>
-<div id="tabs" role="group" aria-label="主要功能"><button type="button" data-do="home"><svg class="i"><use href="#s-f"/></svg>找問題</button><button type="button" data-do="fav"><svg class="i"><use href="#s-h"/></svg><span>最愛 <span class="nf">0</span></span></button><button type="button" data-do="rx"><svg class="i"><use href="#s-r"/></svg><span>交接單 <span class="nr">0</span></span></button></div>
-<dialog id="rx" aria-labelledby="rxh"><header><img id="rximg" alt=""><h2 id="rxh"><span class="nb">生活復能</span><wbr><span class="nb">交接單</span></h2><button type="button" data-do="close">關閉</button></header>
-<div id="rb"><div id="out" role="status"></div><div class="fm"><label>交接單名稱<input id="r-t" maxlength="40"></label><label>交接給誰<select id="r-to"></select></label><label>練習頻率<input id="r-f" maxlength="60" placeholder="例如：每天 2 次，每段 5 下"></label><label>整體提醒<textarea id="r-n" rows="3" maxlength="300" placeholder="例如：坐穩再開始，手痠就休息"></textarea></label><label>交接的人<input id="r-b" maxlength="40" placeholder="例如：王小明 職能治療師"></label>
+<div id="tabs" role="group" aria-label="主要功能"><button type="button" data-do="home"><svg class="i"><use href="#s-f"/></svg>找問題</button><button type="button" data-do="fav"><svg class="i"><use href="#s-h"/></svg><span>最愛 <span class="nf">0</span></span></button><button type="button" data-do="rx"><svg class="i"><use href="#s-r"/></svg><span>處方箋 <span class="nr">0</span></span></button></div>
+<dialog id="rx" aria-labelledby="rxh"><header><img id="rximg" alt=""><h2 id="rxh">復能處方箋</h2><button type="button" data-do="close">關閉</button></header>
+<div id="rb"><div id="out" role="status"></div><div class="fm"><label>處方箋名稱<input id="r-t" maxlength="40"></label><label>開給誰<select id="r-to"></select></label><label>練習頻率<input id="r-f" maxlength="60" placeholder="例如：活動每天練，運動每週 3 天"></label><label>整體提醒<textarea id="r-n" rows="3" maxlength="300" placeholder="例如：坐穩再開始，手痠就休息"></textarea></label><label>開立的人<input id="r-b" maxlength="40" placeholder="例如：王小明 職能治療師"></label>
 <p class="src">網址裡會帶著這些文字，拿到網址的人都看得到。請不要寫全名、病歷號、診斷或電話。</p><div class="bts"><button type="button" data-do="tpl">存成範本</button><button type="button" data-do="text">複製 LINE 文字</button><button type="button" data-do="clr">清空</button></div><div id="rt"></div></div><div id="ri"></div></div>
 <footer><div class="bts"><button type="button" class="p" data-do="make">產生網址</button><button type="button" data-do="view">預覽對方畫面</button></div></footer></dialog>
 <div id="pt"></div>
-<script src="qr.js"></script><script src="data.js"></script>
+<script src="qr.js"></script><script src="data.js"></script><script src="moves.js"></script>
 <script>{
-const T=v=>`https://i.ytimg.com/vi/${v}/${D.v[v].h}.jpg`,A=n=>`art/${n}.webp`;
+const T=v=>`https://i.ytimg.com/vi/${v}/${D.v[v].h}.jpg`,A=n=>`art/${n}.webp`,MI=(n,k)=>`mv/${n}-${k}.webp`;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],D=window.DB,E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const EMBED=/^(localhost|127\.0\.0\.1)$|\.github\.io$/.test(location.hostname);
 const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),ic=(n,k='')=>`<svg class="i ${k}" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -228,15 +242,19 @@ const TWN=v=>D.v[v].r==='台灣',place=v=>TWN(v)?'':D.v[v].co&&D.v[v].co!=='國�
 const noteHTML=v=>(v.n||[]).map(n=>`<div class="note"><b>專業備註${n.conf==='爭議'?'：各家做法不同':''}</b>${n.said?`<p>${EMBED&&n.s!=null?`<button type="button" data-at="${n.s}">${mm(n.s)}</button> `:n.s!=null?`${mm(n.s)} `:''}${E(n.said)}</p>`:''}<p><strong>${n.conf==='爭議'?'說明':'建議'}：</strong>${E(n.fix)}</p>${n.why?`<p class="src">${E(n.why)}</p>`:''}${n.url?`<p class="src">出處：<a href="${E(n.url)}" target="_blank" rel="noopener">${E(n.src||'連結')}</a></p>`:''}</div>`).join('');
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const byQ={},byId={},byV={};for(const c of D.c){(byQ[c.q]??=[]).push(c);(byV[c.v]??=[]).push(c);byId[c.id]=c}
-const Q=D.q.filter(q=>byQ[q.id]),gName=g=>GR.find(x=>x[0]===g)[1],qt=c=>Q.find(q=>q.id===c.q).t;
+for(const m of window.MV){m.mv=1;byId[m.id]=m}
+const Q=D.q.filter(q=>byQ[q.id]),gName=g=>GR.find(x=>x[0]===g)[1],qt=c=>c.mv?c.t:Q.find(q=>q.id===c.q).t;
+/* 運動和影片片段共用的小工具 */
+const NAME='復能處方箋',sub=c=>c.mv?`${c.po}・${c.g}・${c.lv}`:D.v[c.v].t,pic=c=>c.mv?MI(c.id,1):T(c.v),kd=c=>`<span class="kd ${c.mv?'x':''}">${c.mv?'運動':'活動'}</span>`;
+const PT=[['大腿',5002],['臀部',5012],['小腿腳踝',5018],['核心',5022],['背部',5029],['胸肩',5036],['手臂握力',5042],['全身',5047]],PO=['坐椅子','站姿','地板'],LV=['入門','中等','進階'],GE=['徒手','椅子','牆面','毛巾','水瓶','彈力帶','台階'];
 const url=c=>`https://www.youtube.com/watch?v=${c.v}&t=${c.s}s`;
-let gp=get('ltc-g','衰弱'),act='',stk='',cur=null,clip=null,term='',view='q',src=get('ltc-src','all');
+let gp=get('ltc-g','衰弱'),act='',stk='',cur=null,clip=null,term='',view='q',src=get('ltc-src','all'),mode=get('ltc-mode','a'),mf={p:'',po:'',lv:'',g:''};
 const okS=c=>src==='all'||(src==='tw')===TWN(c.v),inQ=q=>byQ[q.id].filter(okS),first=q=>inQ(q)[0]||byQ[q.id][0];
 const cnt=id=>{const n=byQ[id].filter(c=>TWN(c.v)).length;return[n,byQ[id].length-n]};
 let fav=get('ltc-fav',[]).filter(i=>byId[i]),tpl=get('ltc-tpl',[]);
-const blank=()=>({t:'生活復能交接單',to:'',f:'',n:'',by:get('ltc-by',''),items:[]});
+const blank=()=>({t:NAME,to:'',f:'',n:'',by:get('ltc-by',''),items:[]});
 let rx=get('ltc-rx',null)||blank();
-rx.items=rx.items.filter(x=>byId[x.id]);
+if(rx.t==='生活復能交接單')rx.t=NAME;rx.items=rx.items.filter(x=>byId[x.id]);
 const fresh=id=>({id,ks:byId[id].st.map((_,i)=>i)}),inRx=c=>rx.items.some(x=>x.id===c.id);
 function save(){put('ltc-fav',fav);put('ltc-rx',rx);put('ltc-tpl',tpl);$$('.nf').forEach(e=>e.textContent=fav.length);$$('.nr').forEach(e=>e.textContent=rx.items.length)}
 
@@ -261,82 +279,116 @@ function line(box,c,t){const L=TR(c);if(!L.length)return;let k=-1;L.forEach((l,i
  box.querySelectorAll('.tr div button').forEach((b,i)=>{b.classList.toggle('on',i===k);if(i===k){const d=b.parentNode;if(d.offsetParent)d.scrollTop=b.offsetTop-d.offsetTop-60}})}
 
 /* ---- 片段畫面（專業人員與對方共用） ---- */
-function clipHTML(c,pt){const v=D.v[c.v],L=TR(c),f=L.length>0,sil=D.sil.includes(c.v),pic='<svg aria-hidden="true"><use href="#s-p"/></svg>';
+const segV=[['2','連續動作'],['0','起始'],['1','結束']];
+function moveHTML(c,pt){const ed=!pt;
+ return `<div class="now mvn"><div class="mvp"><div class="fr" data-v="2"><img src="${MI(c.id,0)}" alt="${E(c.t)}的起始姿勢"><img src="${MI(c.id,1)}" alt="${E(c.t)}的結束姿勢"></div><div class="seg" role="group" aria-label="看動作">${segV.map(([v,l])=>`<button type="button" data-fv="${v}" aria-pressed="${v==='2'}">${l}</button>`).join('')}</div><p class="src">示意圖為 AI 生成，姿勢請以文字步驟為準。</p></div>
+ <div class="info">${pt?'':`<h3>${E(c.t)}</h3>`}<div class="tags"><span>${c.po}</span><span>${c.g}</span><span>${c.lv}</span>${c.p.map(x=>`<span class="f">${x}</span>`).join('')}</div>
+ ${pt&&c.h?`<p class="help">協助程度：${HELP[c.h]}</p>`:''}<p class="dose"><small>${pt?'這次做多少':'一般建議量，開立時可以修改'}</small>${E(pt?c.dz:c.d)}</p>
+ ${pt&&c.ks.length?`<div class="keys"><b>動作步驟，做到就打勾</b>${c.ks.map((k,i)=>`<label><input type="checkbox" data-ck="${i}" ${(R.ck[R.k]||[]).includes(i)?'checked':''}><span>${E(k)}</span></label>`).join('')}</div>`:''}${c.m?`<p class="memo">${E(c.m)}</p>`:''}${pt&&c.ks.length?'':`<ol>${c.st.map(s=>`<li>${E(s)}</li>`).join('')}</ol>`}
+ <p><b>小提醒：</b>${E(c.tip)}</p><p class="vw"><b>太難時</b>${E(c.ez)}</p><p class="vw"><b>太簡單時</b>${pt?'先和開立的人確認，再試：':''}${E(c.hd)}</p><p class="warn">${E(c.av)}</p>
+ ${ed?`<div class="bts a"><button type="button" class="${inRx(c)?'':'p'}" data-rx="${c.id}" aria-pressed="${inRx(c)}">${ic('r')}${inRx(c)?'已在處方箋':'加入處方箋'}</button>${favB(c)}<button type="button" class="mo" data-do="rx">處方箋 <span class="nr">${rx.items.length}</span></button></div>`:''}</div></div>`}
+function clipHTML(c,pt){if(c.mv)return moveHTML(c,pt);const v=D.v[c.v],L=TR(c),f=L.length>0,sil=D.sil.includes(c.v),pic='<svg aria-hidden="true"><use href="#s-p"/></svg>';
  const reg=place(c.v);
  return `<div class="now ${v.p?'v':'x'} ${f?'ft':''}"><div class="pl"><div class="scr" style="background-image:url(${T(c.v)})">${EMBED?`<button class="go" type="button" data-do="play">${pic}<span>播放 ${mm(c.s)} 到 ${mm(c.e)}</span></button>`:`<a class="go" href="${url(c)}" target="_blank" rel="noopener">${pic}<span>到 YouTube 從 ${mm(c.s)} 看</span></a>`}</div>${f?`<div class="cap">${EMBED?`<small>中文翻譯</small>播放後，這裡會跟著${sil?'畫面文字':'說話'}顯示中文`:`<small>中文翻譯</small>這個連結不能直接播放，請對照下方每句的秒數`}</div>`:''}</div>
  <div class="info"><p class="tip">${v.p?'直式影片：手機直著拿，畫面最大。':'橫式影片：把手機轉橫，畫面更大。沒有跟著轉，請先關掉手機的直向鎖定。'}</p>
  ${EMBED?`<div class="bts"><button type="button" data-do="again">從頭播這段</button><button type="button" data-do="loop" aria-pressed="${loop}">重複播放</button><button type="button" data-do="slow" aria-pressed="${slow}">放慢</button></div>`:''}
  <h3>${E(v.t)}</h3><div class="tags"><span>${mm(c.s)} 到 ${mm(c.e)}，${c.e-c.s} 秒</span>${reg?`<span class="f">${reg}${f?'・有中文翻譯':''}</span>`:''}</div>
  ${pt&&c.h?`<p class="help">協助程度：${HELP[c.h]}</p>`:''}${pt&&c.ks.length?`<div class="keys"><b>這次的關鍵處，做到就打勾</b>${c.ks.map((k,i)=>`<label><input type="checkbox" data-ck="${i}" ${(R.ck[R.k]||[]).includes(i)?'checked':''}><span>${E(k)}</span></label>`).join('')}</div>`:''}${c.m?`<p class="memo">${E(c.m)}</p>`:''}<p>${E(c.a)}</p>${c.st.length&&!(pt&&c.ks.length)?`<ol>${c.st.map(s=>`<li>${E(s)}</li>`).join('')}</ol>`:''}${v.view?`<p class="vw"><b>國外的做法</b>${E(v.view)}</p>`:''}${v.w?`<p class="warn">${E(v.w)}</p>`:''}${noteHTML(v)}
- ${pt?'':`<div class="bts a"><button type="button" class="${inRx(c)?'':'p'}" data-rx="${c.id}" aria-pressed="${inRx(c)}">${ic('r')}${inRx(c)?'已在交接單':'加入交接單'}</button>${favB(c)}<button type="button" class="mo" data-do="rx">交接單 <span class="nr">${rx.items.length}</span></button></div>`}
+ ${pt?'':`<div class="bts a"><button type="button" class="${inRx(c)?'':'p'}" data-rx="${c.id}" aria-pressed="${inRx(c)}">${ic('r')}${inRx(c)?'已在處方箋':'加入處方箋'}</button>${favB(c)}<button type="button" class="mo" data-do="rx">處方箋 <span class="nr">${rx.items.length}</span></button></div>`}
  ${f?`<details class="tr" ${EMBED?'':'open'}><summary>這段的中文翻譯（${L.length} 句，非官方）</summary><div>${L.map(l=>`<button type="button" ${EMBED?`data-at="${l[0]}"`:'disabled style="opacity:1"'}><b>${mm(Math.floor(l[0]))}</b><span>${E(l[1])}</span></button>`).join('')}</div></details>`:''}
  <div><a class="b" href="${url(c)}" target="_blank" rel="noopener">在 YouTube 開啟</a>${f?'<p class="src">翻譯由本站提供，不是原頻道的字幕；YouTube 上看不到。</p>':''}</div>
  <p class="src">${E(v.ch)}${v.sp&&v.sp!=='不明'?'・示範者：'+E(v.sp):''}${/左|右/.test(v.sd)?'・'+E(v.sd)+'側偏癱示範':''}・${v.sh?'Shorts':'短片'} ${mm(v.d)}</p></div></div>`}
 const favB=c=>`<button type="button" data-fav="${c.id}" aria-pressed="${fav.includes(c.id)}">${ic('h','h')}${fav.includes(c.id)?'已收藏':'收藏'}</button>`;
-const card=x=>`<div class="cd ${clip===x?'on':''}"><button class="m" type="button" data-i="${x.id}"><i style="background-image:url(${T(x.v)})"></i><span>${E(D.v[x.v].t)}<small>${mm(x.s)} 到 ${mm(x.e)}${place(x.v)?'・'+place(x.v):''}${D.v[x.v].n?'・<em>有專業備註</em>':''}</small></span></button><div><button type="button" data-rx="${x.id}" aria-pressed="${inRx(x)}">${ic('r')}${inRx(x)?'已加入':'交接'}</button><button type="button" data-fav="${x.id}" aria-pressed="${fav.includes(x.id)}">${ic('h','h')}收藏</button></div></div>`;
+const card=x=>`<div class="cd ${clip===x?'on':''}"><button class="m" type="button" data-i="${x.id}"><i class="${x.mv?'z':''}" style="background-image:url(${pic(x)})"></i><span>${x.mv?E(x.t)+`<small>運動・${sub(x)}</small>`:`${E(D.v[x.v].t)}<small>${mm(x.s)} 到 ${mm(x.e)}${place(x.v)?'・'+place(x.v):''}${D.v[x.v].n?'・<em>有專業備註</em>':''}</small>`}</span></button><div><button type="button" data-rx="${x.id}" aria-pressed="${inRx(x)}">${ic('r')}${inRx(x)?'已加入':'加入'}</button><button type="button" data-fav="${x.id}" aria-pressed="${fav.includes(x.id)}">${ic('h','h')}收藏</button></div></div>`;
 
 /* ---- 找問題 ---- */
 const base=()=>Q.filter(q=>q.g===gp&&inQ(q).length);
 function hits(){if(!term)return base().filter(q=>(!act||q.act===act)&&(!stk||q.k===stk));
  const ws=term.toLowerCase().split(/\s+/).flatMap(w=>[w,...(SYN[w]||'').split(' ')]).filter(Boolean);
  return Q.filter(q=>inQ(q).length&&ws.some(w=>(q.t+q.k+byQ[q.id].map(c=>c.a+c.st.join('')+D.v[c.v].t).join('')).toLowerCase().includes(w))).sort((a,b)=>(b.g===gp)-(a.g===gp)||ws.some(w=>b.t.includes(w))-ws.some(w=>a.t.includes(w)))}
-function drawCats(){const b=base(),ks=[...new Set(b.filter(q=>!act||q.act===act).map(q=>q.k))];if(stk&&!ks.includes(stk))stk='';
+const qBtn=q=>`<button type="button" data-q="${q.id}" aria-current="${q.id===cur}"><span>${term?`<small style="margin:0">${gName(q.g)}</small><br>`:''}${E(q.t)}</span><small>${(([a,b])=>src==='tw'?a+' 段':src==='fo'?b+' 段':`台灣 ${a}・國外 ${b}`)(cnt(q.id))}</small></button>`;
+const actBtns=()=>ACT.map(([c,a])=>`<button type="button" data-c="${c}"><img src="${A(a)}" alt=""><b>${c}</b></button>`).join('');
+/* ---- 肌力運動 ---- */
+function mhits(){if(!term)return MV.filter(m=>(!mf.p||m.p.includes(mf.p))&&(!mf.po||m.po===mf.po)&&(!mf.lv||m.lv===mf.lv)&&(!mf.g||m.g===mf.g));
+ const ws=term.toLowerCase().split(/\s+/).filter(Boolean);return MV.filter(m=>ws.every(w=>(m.t+m.p.join('')+m.po+m.g+m.lv).toLowerCase().includes(w)))}
+const mBtn=m=>`<button type="button" class="mb" data-i="${m.id}" aria-current="${clip===m}"><img src="${MI(m.id,1)}" alt="" loading="lazy" width="54" height="62"><span>${E(m.t)}<small>${sub(m)}</small></span></button>`;
+function drawMf(){const c=(k,L,n)=>`<b>${n}</b>`+['',...L].map(x=>`<button type="button" data-mk="${k}" data-mx="${x}" aria-pressed="${mf[k]===x}">${x||'全部'}</button>`).join('');
+ $('#mf1').innerHTML=c('po',PO,'姿勢')+c('lv',LV,'難度').replace('<b>','<b style="margin-left:14px">');$('#mf2').innerHTML=c('g',GE,'器材');
+ $('.grp').innerHTML=PT.map(([k,i])=>`<button type="button" data-mk="p" data-mx="${k}" aria-pressed="${mf.p===k}"><img src="${MI(i,1)}" alt=""><b>${k}</b></button>`).join('')}
+function setMode(m){mode=m;put('ltc-mode',m);term='';$('#find').value='';view='q';home();const h=drawList();if(innerWidth>900&&h[0])pick(m==='m'?h[0]:first(h[0]))}
+function drawCats(){const mm=mode==='m';document.body.classList.toggle('mm',mm);$$('#md button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.md===mode));$('.grp').setAttribute('aria-label',mm?'選部位':'選活動');$('#ks').hidden=mm;
+ if(mm){$$('.book button').forEach(e=>e.classList.remove('on'));return drawMf()}if(!$('.grp [data-c]'))$('.grp').innerHTML=actBtns();const b=base(),ks=[...new Set(b.filter(q=>!act||q.act===act).map(q=>q.k))];if(stk&&!ks.includes(stk))stk='';
  $$('#gs button').forEach(e=>e.setAttribute('aria-pressed',view==='q'&&e.dataset.g===gp));$$('.book button').forEach(e=>e.classList.toggle('on',e.dataset.g===gp));
  $$('.grp button').forEach(e=>{e.setAttribute('aria-pressed',e.dataset.c===act);e.disabled=!b.some(q=>q.act===e.dataset.c)});
  $('#ks').innerHTML='<b>卡在哪裡？</b>'+['',...ks].map(k=>`<button type="button" data-k="${k}" aria-pressed="${stk===k}">${k||'全部'}</button>`).join('')}
-function drawList(){drawCats();const h=hits(),now=[gName(gp),act&&ACT.find(a=>a[0]===act)[2],stk].filter(Boolean).join('・');
- if(view==='fav')$('#list').innerHTML=`<h2>我的最愛</h2>${fav.length?`<button type="button" class="p" data-do="allfav" style="justify-content:center">全部加入交接單</button>${fav.map(i=>card(byId[i])).join('')}`:'<p>還沒有收藏。看到不錯的片段，按愛心就會留在這裡，下次交接可以直接用。</p>'}<p class="src">最愛、交接草稿和範本都存在這個瀏覽器。換手機或電腦不會跟著過去。</p>`;
- else $('#list').innerHTML=`<h2>${term?'找到 '+h.length+' 個問題':E(now)}</h2><div class="seg" role="group" aria-label="影片來源">${[['all','全部'],['tw','台灣'],['fo','國外']].map(([k,l])=>`<button type="button" data-src="${k}" aria-pressed="${src===k}">${l}</button>`).join('')}</div>`+(h.map(q=>`<button type="button" data-q="${q.id}" aria-current="${q.id===cur}"><span>${term?`<small style="margin:0">${gName(q.g)}</small><br>`:''}${E(q.t)}</span><small>${(([a,b])=>src==='tw'?a+' 段':src==='fo'?b+' 段':`台灣 ${a}・國外 ${b}`)(cnt(q.id))}</small></button>`).join('')||'<p>這個組合還沒有影片。把「卡在哪裡」改成全部，或換一個活動。</p>');
+function drawList(){drawCats();if(view!=='fav'&&mode==='m'){const h=mhits(),q=term?hits():[];
+  $('#list').innerHTML=`<h2>${term?'找到 '+h.length+' 個運動':(mf.p?mf.p+'的運動':'肌力運動')+' '+h.length+' 個'}</h2>`+(h.map(mBtn).join('')||'<p>沒有符合的運動。把其中一個條件改成全部，或換一個字。</p>')+(q.length?`<h2>相關的生活問題 ${q.length} 個</h2>`+q.map(qBtn).join(''):'');
+  $$('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.do==='home'));return h}
+ const h=hits(),me=term?mhits():[],now=[gName(gp),act&&ACT.find(a=>a[0]===act)[2],stk].filter(Boolean).join('・');
+ if(view==='fav')$('#list').innerHTML=`<h2>我的最愛</h2>${fav.length?`<button type="button" class="p" data-do="allfav" style="justify-content:center">全部加入處方箋</button>${fav.map(i=>card(byId[i])).join('')}`:'<p>還沒有收藏。看到不錯的片段或運動，按愛心就會留在這裡，下次開立可以直接用。</p>'}<p class="src">最愛、處方草稿和範本都存在這個瀏覽器。換手機或電腦不會跟著過去。</p>`;
+ else $('#list').innerHTML=`<h2>${term?'找到 '+h.length+' 個問題':E(now)}</h2><div class="seg" role="group" aria-label="影片來源">${[['all','全部'],['tw','台灣'],['fo','國外']].map(([k,l])=>`<button type="button" data-src="${k}" aria-pressed="${src===k}">${l}</button>`).join('')}</div>`+(h.map(qBtn).join('')||'<p>這個組合還沒有影片。把「卡在哪裡」改成全部，或換一個活動。</p>')+(me.length?`<h2>相關的運動 ${me.length} 個</h2>`+me.map(mBtn).join(''):'');
  $$('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.do===(view==='fav'?'fav':'home')));return h}
-function drawPane(){kill();const q=Q.find(x=>x.id===cur);if(!q)return;const cs=byQ[cur],tw=TWN(clip.v),G=[[true,'台灣'],[false,'國外']].map(([t,l])=>[t,l,cs.filter(c=>TWN(c.v)===t)]),same=byV[clip.v].filter(x=>x!==clip&&x.q!==cur);
+function drawPane(){kill();if(clip?.mv){const L=MV.filter(m=>m!==clip&&m.po===clip.po&&m.p[0]===clip.p[0]).slice(0,6);$('#pane').innerHTML=`<button class="back" type="button" data-do="back">回到清單</button><p class="src">肌力運動・${clip.p.join('、')}</p>${moveHTML(clip)}${L.length?`<h3>同部位、同姿勢的運動</h3><div class="more">${L.map(card).join('')}</div>`:''}`;return}const q=Q.find(x=>x.id===cur);if(!q)return;const cs=byQ[cur],tw=TWN(clip.v),G=[[true,'台灣'],[false,'國外']].map(([t,l])=>[t,l,cs.filter(c=>TWN(c.v)===t)]),same=byV[clip.v].filter(x=>x!==clip&&x.q!==cur);
  $('#pane').innerHTML=`<button class="back" type="button" data-do="back">回到清單</button><div><p class="src">${gName(q.g)}・卡在：${E(q.k)}</p><h2>${E(q.t)}</h2></div><div class="seg" role="group" aria-label="切換台灣或國外影片">${G.map(([t,l,a])=>`<button type="button" ${a.length?`data-i="${(t===tw?clip:a[0]).id}"`:'disabled'} aria-pressed="${t===tw}">${l}影片 ${a.length} 段</button>`).join('')}</div>${clipHTML(clip)}
  ${G.sort((a,b)=>(b[0]===tw)-(a[0]===tw)).map(([t,l,a])=>a.length?`<h3>${l}影片 ${a.length} 段</h3><div class="more">${a.map(card).join('')}</div>`:'').join('')}
  ${same.length?`<h3>同一支影片，還回答了</h3><div class="more">${same.map(x=>card(x).replace(E(D.v[x.v].t),E(qt(x)))).join('')}</div>`:''}`}
-function pick(c){clip=c;cur=c.q;drawList();drawPane()}
-function open(c,push=true){const was=document.body.classList.contains('det');pick(c);document.body.classList.add('det');if(push)history[was&&history.state?.d?'replaceState':'pushState']({d:1},'','#'+c.q+'-c'+c.id);
+function pick(c){clip=c;cur=c.mv?null:c.q;drawList();drawPane()}
+function open(c,push=true){const was=document.body.classList.contains('det');pick(c);document.body.classList.add('det');if(push)history[was&&history.state?.d?'replaceState':'pushState']({d:1},'','#'+(c.mv?'m'+c.id:c.q+'-c'+c.id));
  if(innerWidth<=900)scrollTo({top:0,behavior:'instant'});else if($('#pane').getBoundingClientRect().top<0||$('#pane').getBoundingClientRect().top>innerHeight*.6)$('main').scrollIntoView({block:'start'})}
 function home(){document.body.classList.remove('det');if(innerWidth<=900)kill();drawList()}
-function show(){view='q';term='';$('#find').value='';home();const h=drawList();if(innerWidth>900&&h[0]&&!h.some(q=>q.id===cur))pick(first(h[0]))}
-function setG(g){gp=g;put('ltc-g',g);act='';stk='';show()}
+function show(){view='q';term='';$('#find').value='';home();const h=drawList();if(innerWidth>900&&h[0]){if(mode==='m')h.includes(clip)||pick(h[0]);else if(!h.some(q=>q.id===cur))pick(first(h[0]))}}
+function setG(g){gp=g;mode='a';put('ltc-mode',mode);put('ltc-g',g);act='';stk='';show()}
 
-/* ---- 交接單 ---- */
+/* ---- 復能處方箋：影片片段（活動）與運動可以混在一起 ---- */
 const pt=s=>{const m=/^\s*(?:(\d+):)?(\d{1,3})\s*$/.exec(s);return m?(+m[1]||0)*60+ +m[2]:NaN};
 const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt())));
 const today=()=>new Date().toLocaleDateString('sv');
-const pack=()=>[1,rx.t,rx.f,rx.n,rx.by,today(),rx.items.map(x=>{const a=[x.id,x.s??0,x.e??0,x.m||'',x.h||0,(x.ks||[]).reduce((n,i)=>n|1<<i,0)];while(a.length>1&&!a[a.length-1])a.pop();return a}),TO.indexOf(rx.to||'')];
-function real(id,s,e,m,h,ks){const b=byId[id];if(!b)return null;const d=D.v[b.v].d;s=Number.isFinite(+s)&&+s>=0?Math.floor(+s):b.s;e=Number.isFinite(+e)&&+e>0?Math.floor(+e):b.e;e=Math.min(e,d);if(e<=s){s=b.s;e=b.e}return{...b,s,e,m:String(m||'').slice(0,200),h:HELP[h]?+h:0,ks:b.st.filter((_,i)=>ks>>i&1)}}
-const live=x=>real(x.id,x.s??byId[x.id].s,x.e??byId[x.id].e,x.m,x.h|0,(x.ks||[]).reduce((n,i)=>n|1<<i,0));
+const pack=()=>[1,rx.t,rx.f,rx.n,rx.by,today(),rx.items.map(x=>{const a=[x.id,x.s??0,x.e??0,x.m||'',x.h||0,(x.ks||[]).reduce((n,i)=>n|1<<i,0)];a[6]=x.dz||'';while(a.length>1&&!a[a.length-1])a.pop();return a}),TO.indexOf(rx.to||'')];
+/* 短網址：r＋檢查碼＋D日期＋T對象＋每項 I編號 S起 E迄 H協助 K關鍵處＋文字。舊的 #rx- 網址仍可打開 */
+const b36=n=>n.toString(36),D0=Date.parse('2026-01-01'),all=c=>(1<<c.st.length)-1,b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt());
+const ck=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))%1296;return b36(h).padStart(2,'0')};
+function enc2(p){let s='D'+b36(Math.max(0,Math.round((Date.parse(p[5])-D0)/864e5)))+(p[7]>0?'T'+p[7]:'');
+ for(const a of p[6]){const k=a[5]|0;s+='I'+b36(a[0])+(a[2]?'S'+b36(a[1]|0)+'E'+b36(a[2]):'')+(a[4]?'H'+a[4]:'')+(k===all(byId[a[0]])?'':'K'+b36(k))}
+ const L=[p[1]===NAME?'':p[1],p[2],p[3],p[4],...p[6].map(a=>a[3]),...p[6].map(a=>a[6])].map(t=>String(t||'').replaceAll('\x01',''));while(L.length&&!L[L.length-1])L.pop();
+ if(L.length){const t=L.join('\x01'),a=new TextEncoder().encode(t),b=new Uint8Array(t.length*2);for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);b[i*2]=c>>8;b[i*2+1]=c&255}s+=a.length<=b.length?'X'+b64(a):'Y'+b64(b)}
+ return 'r'+ck(s)+s}
+function dec2(h){const c=h.slice(1,3),s=h.slice(3);if(ck(s)!==c)throw 0;const n=s.search(/[XY]/),hd=n<0?s:s.slice(0,n);let L=[];
+ if(n>=0){const u=un64(s.slice(n+1));let t='';if(s[n]==='X')t=new TextDecoder().decode(u);else for(let i=0;i<u.length;i+=2)t+=String.fromCharCode(u[i]<<8|u[i+1]);L=t.split('\x01')}
+ const it=[...hd.matchAll(/I([0-9a-z]+)(?:S([0-9a-z]+)E([0-9a-z]+))?(?:H(\d))?(?:K([0-9a-z]+))?/g)],N=x=>x?parseInt(x,36):0,m=/^D([0-9a-z]+)(?:T(\d))?/.exec(hd);
+ return[1,L[0]||NAME,L[1]||'',L[2]||'',L[3]||'',new Date(D0+N(m[1])*864e5).toISOString().slice(0,10),it.map((x,i)=>{const id=N(x[1]);return[id,N(x[2]),N(x[3]),L[4+i]||'',+x[4]||0,x[5]?N(x[5]):byId[id]?all(byId[id]):0,L[4+it.length+i]||'']}),+m[2]||0]}
+function real(id,s,e,m,h,ks,dz){const b=byId[id];if(!b)return null;if(b.mv)return{...b,m:String(m||'').slice(0,200),h:HELP[h]?+h:0,dz:String(dz||b.d).slice(0,80),ks:b.st.filter((_,i)=>ks>>i&1)};const d=D.v[b.v].d;s=Number.isFinite(+s)&&+s>=0?Math.floor(+s):b.s;e=Number.isFinite(+e)&&+e>0?Math.floor(+e):b.e;e=Math.min(e,d);if(e<=s){s=b.s;e=b.e}return{...b,s,e,m:String(m||'').slice(0,200),h:HELP[h]?+h:0,ks:b.st.filter((_,i)=>ks>>i&1)}}
+const live=x=>real(x.id,x.s??byId[x.id].s,x.e??byId[x.id].e,x.m,x.h|0,(x.ks||[]).reduce((n,i)=>n|1<<i,0),x.dz);
 function drawRx(){$('#r-t').value=rx.t;$('#r-f').value=rx.f;$('#r-n').value=rx.n;$('#r-b').value=rx.by;$('#r-to').innerHTML=TO.map(t=>`<option value="${t}" ${t===(rx.to||'')?'selected':''}>${t||'請選擇'}</option>`).join('');$('#out').innerHTML='';
- $('#ri').innerHTML=rx.items.map((x,k)=>{const c=live(x);return `<div class="it" data-k="${k}"><i style="background-image:url(${T(c.v)})"></i><div><b>${k+1}. ${E(qt(c))}</b><p class="src">${E(D.v[c.v].t)}</p></div><div class="mv"><button type="button" data-mv="-1" aria-label="往前移" ${k?'':'disabled'}>↑</button><button type="button" data-mv="1" aria-label="往後移" ${k<rx.items.length-1?'':'disabled'}>↓</button></div>
- <div class="ed"><label>從<input data-f="s" inputmode="numeric" value="${mm(c.s)}"></label><label>到<input data-f="e" inputmode="numeric" value="${mm(c.e)}"></label><label>協助程度<select data-f="h">${HELP.map((t,i)=>`<option value="${i}" ${i===(x.h|0)?'selected':''}>${t||'未指定'}</option>`).join('')}</select></label><label>這段怎麼做<input data-f="m" maxlength="200" value="${E(x.m||'')}" placeholder="例如：先讓他自己拉到膝蓋，再幫忙"></label></div>${byId[x.id].st.length?`<fieldset><legend>這次要交接的關鍵處，不需要的取消勾選</legend>${byId[x.id].st.map((t,i)=>`<label><input type="checkbox" data-ks="${i}" ${(x.ks||[]).includes(i)?'checked':''}><span>${E(t)}</span></label>`).join('')}</fieldset>`:''}<button type="button" data-rm="${k}" style="grid-column:1/-1;justify-self:start">移除這段</button></div>`}).join('')||`<p>交接單還是空的。先關閉這個視窗，看到適合的片段就按「加入交接單」。</p>${fav.length?'<button type="button" data-do="allfav" style="justify-self:start">從我的最愛全部加入</button>':''}`;
- $('#rt').innerHTML=tpl.length?`<h3 style="margin-bottom:6px">我的範本</h3><div style="display:grid;gap:6px">${tpl.map((t,k)=>`<div class="tpl"><button type="button" data-use="${k}">${E(t.t)}（${t.items.length} 段）</button><button type="button" data-del="${k}" aria-label="刪除範本 ${E(t.t)}">刪除</button></div>`).join('')}</div>`:''}
+ $('#ri').innerHTML=rx.items.map((x,k)=>{const c=live(x);return `<div class="it" data-k="${k}"><i class="${c.mv?'z':''}" style="background-image:url(${pic(c)})"></i><div>${kd(c)}<b>${k+1}. ${E(qt(c))}</b><p class="src">${E(sub(c))}</p></div><div class="mv"><button type="button" data-mv="-1" aria-label="往前移" ${k?'':'disabled'}>↑</button><button type="button" data-mv="1" aria-label="往後移" ${k<rx.items.length-1?'':'disabled'}>↓</button></div>
+ <div class="ed ${c.mv?'m':''}">${c.mv?`<label style="grid-column:1/3">次數組數<input data-f="dz" maxlength="80" value="${E(c.dz)}"></label>`:`<label>從<input data-f="s" inputmode="numeric" value="${mm(c.s)}"></label><label>到<input data-f="e" inputmode="numeric" value="${mm(c.e)}"></label>`}<label>協助程度<select data-f="h">${HELP.map((t,i)=>`<option value="${i}" ${i===(x.h|0)?'selected':''}>${t||'未指定'}</option>`).join('')}</select></label><label>${c.mv?'給他的提醒':'這段怎麼做'}<input data-f="m" maxlength="200" value="${E(x.m||'')}" placeholder="${c.mv?'例如：手扶椅背，先做 1 組':'例如：先讓他自己拉到膝蓋，再幫忙'}"></label></div>${byId[x.id].st.length?`<fieldset><legend>這次要做到的關鍵處，不需要的取消勾選</legend>${byId[x.id].st.map((t,i)=>`<label><input type="checkbox" data-ks="${i}" ${(x.ks||[]).includes(i)?'checked':''}><span>${E(t)}</span></label>`).join('')}</fieldset>`:''}<button type="button" data-rm="${k}" style="grid-column:1/-1;justify-self:start">移除這項</button></div>`}).join('')||`<p>處方箋還是空的。先關閉這個視窗，看到適合的影片或運動就按「加入處方箋」。</p>${fav.length?'<button type="button" data-do="allfav" style="justify-self:start">從我的最愛全部加入</button>':''}`;
+ $('#rt').innerHTML=tpl.length?`<h3 style="margin-bottom:6px">我的範本</h3><div style="display:grid;gap:6px">${tpl.map((t,k)=>`<div class="tpl"><button type="button" data-use="${k}">${E(t.t)}（${t.items.length} 項）</button><button type="button" data-del="${k}" aria-label="刪除範本 ${E(t.t)}">刪除</button></div>`).join('')}</div>`:''}
 const up=()=>{$('#rb').scrollTop=0},say=h=>{$('#out').innerHTML=`<p>${h}</p>`;up()};
 async function clip2(s,ok){try{await navigator.clipboard.writeText(s);say(ok)}catch{$('#out').innerHTML='<p>這個瀏覽器不能自動複製，請長按下面的文字複製。</p><textarea readonly rows="4"></textarea>';const t=$('#out textarea');t.value=s;t.select();up()}}
-const chk=()=>{if(!rx.items.length){say('先加入至少一個片段。');return false}if($('#ri [aria-invalid=true]')){say('有片段的時間需要修改：請寫成 0:12 這種格式，結束要比開始晚。');return false}return true};
-const lines=()=>`${rx.t}\n${rx.to?'交接給：'+rx.to+'\n':''}${rx.f?'練習頻率：'+rx.f+'\n':''}${rx.n?rx.n+'\n':''}\n`+rx.items.map((x,i)=>{const c=live(x);return `${i+1}. ${qt(c)}\n看 ${mm(c.s)} 到 ${mm(c.e)}：${url(c)}${x.h?'\n協助程度：'+HELP[x.h]:''}${c.ks.map(k=>'\n關鍵處：'+k).join('')}${x.m?'\n做法：'+x.m:''}${D.v[c.v].w?'\n提醒：'+D.v[c.v].w:''}${(D.v[c.v].n||[]).map(n=>'\n專業備註：'+n.fix).join('')}`}).join('\n\n')+`\n\n第一次練習前，請先和治療師確認。疼痛或頭暈就停下來。${rx.by?'\n交接的人：'+rx.by:''}`;
+const chk=()=>{if(!rx.items.length){say('先加入至少一個影片或運動。');return false}if($('#ri [aria-invalid=true]')){say('有片段的時間需要修改：請寫成 0:12 這種格式，結束要比開始晚。');return false}return true};
+const lines=()=>`${rx.t}\n${rx.to?'開給：'+rx.to+'\n':''}${rx.f?'練習頻率：'+rx.f+'\n':''}${rx.n?rx.n+'\n':''}\n`+rx.items.map((x,i)=>{const c=live(x);if(c.mv)return `${i+1}. 【運動】${c.t}\n${c.dz}${x.h?'\n協助程度：'+HELP[x.h]:''}${c.ks.map((k,n)=>`\n${n+1}) ${k}`).join('')}${x.m?'\n提醒：'+x.m:''}\n注意：${c.av}${EMBED?'\n看圖：'+location.origin+location.pathname+'#m'+c.id:''}`;return `${i+1}. 【活動】${qt(c)}\n看 ${mm(c.s)} 到 ${mm(c.e)}：${url(c)}${x.h?'\n協助程度：'+HELP[x.h]:''}${c.ks.map(k=>'\n關鍵處：'+k).join('')}${x.m?'\n做法：'+x.m:''}${D.v[c.v].w?'\n提醒：'+D.v[c.v].w:''}${(D.v[c.v].n||[]).map(n=>'\n專業備註：'+n.fix).join('')}`}).join('\n\n')+`\n\n第一次練習前，請先和治療師確認。疼痛或頭暈就停下來。${rx.by?'\n開立的人：'+rx.by:''}`;
 async function make(){if(!chk())return;
- if(!EMBED)return say('目前是私人預覽，對方打不開這裡的網址。網頁公開以後，這個按鈕就會產生交接網址和 QR code。現在可以先用「預覽對方畫面」看樣子，或用「複製 LINE 文字」傳 YouTube 連結（YouTube 上沒有中文翻譯）。');
- const u=location.origin+location.pathname+'#rx-'+enc(pack());await clip2(u,'網址已複製，可以直接貼到 LINE。');
+ if(!EMBED)return say('目前是私人預覽，對方打不開這裡的網址。網頁公開以後，這個按鈕就會產生處方網址和 QR code。現在可以先用「預覽對方畫面」看樣子，或用「複製 LINE 文字」傳 YouTube 連結（YouTube 上沒有中文翻譯）。');
+ const u=location.origin+location.pathname+'#'+enc2(pack());await clip2(u,'網址已複製，可以直接貼到 LINE。');
  let q='<p>內容比較長，QR code 會太密，請直接傳網址。</p>';if(u.length<900){const g=qrcode(0,'L');g.addData(u);g.make();q=g.createSvgTag({cellSize:4,margin:12,scalable:true})}
  $('#out').insertAdjacentHTML('beforeend',`<div class="qr">${q}<div><p>對方用手機掃，就會打開練習頁。</p><a class="b" href="${u}" target="_blank" rel="noopener">打開練習頁</a></div></div>`)}
 function toggleRx(id){const k=rx.items.findIndex(x=>x.id===id);k<0?rx.items.push(fresh(id)):rx.items.splice(k,1);save();redraw(id)}
 function toggleFav(id){fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];save();redraw(id);if(view==='fav')drawList()}
 /* 只換按鈕，不重畫播放中的影片 */
-function redraw(id){const c=byId[id],r=inRx(c),f=fav.includes(id);$$(`[data-rx="${id}"]`).forEach(b=>{const big=b.closest('.a');b.setAttribute('aria-pressed',r);if(big)b.classList.toggle('p',!r);b.innerHTML=ic('r')+(big?(r?'已在交接單':'加入交接單'):(r?'已加入':'交接'))});$$(`[data-fav="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',f);b.innerHTML=ic('h','h')+(b.closest('.a')?(f?'已收藏':'收藏'):'收藏')})}
+function redraw(id){const c=byId[id],r=inRx(c),f=fav.includes(id);$$(`[data-rx="${id}"]`).forEach(b=>{const big=b.closest('.a');b.setAttribute('aria-pressed',r);if(big)b.classList.toggle('p',!r);b.innerHTML=ic('r')+(big?(r?'已在處方箋':'加入處方箋'):(r?'已加入':'加入'))});$$(`[data-fav="${id}"]`).forEach(b=>{b.setAttribute('aria-pressed',f);b.innerHTML=ic('h','h')+(b.closest('.a')?(f?'已收藏':'收藏'):'收藏')})}
 
 /* ---- 對方練習頁 ---- */
 let R=null;
 function client(p,preview){if(!Array.isArray(p)||p[0]!==1||!Array.isArray(p[6]))throw 0;
- const it=p[6].slice(0,60).map(a=>Array.isArray(a)?real(a[0],a[2]?a[1]:undefined,a[2]||undefined,a[3],a[4]|0,a[5]|0):null);
- R={t:String(p[1]||'生活復能交接單'),f:String(p[2]||''),n:String(p[3]||''),by:String(p[4]||''),to:TO[p[7]|0]||'',d:String(p[5]||''),items:it.filter(Boolean),miss:it.filter(x=>!x).length,k:0,preview};
+ const it=p[6].slice(0,60).map(a=>Array.isArray(a)?real(a[0],a[2]?a[1]:undefined,a[2]||undefined,a[3],a[4]|0,a[5]|0,a[6]):null);
+ R={t:p[1]&&p[1]!=='生活復能交接單'?String(p[1]):NAME,f:String(p[2]||''),n:String(p[3]||''),by:String(p[4]||''),to:TO[p[7]|0]||'',d:String(p[5]||''),items:it.filter(Boolean),miss:it.filter(x=>!x).length,k:0,preview};
  let h=0;for(const ch of JSON.stringify(p))h=(h*31+ch.codePointAt())|0;R.key='ltc-done-'+h;const o=get(R.key,{});R.done=o.d===today()?o.l:[];R.ck=o.d===today()&&o.c||{};const n=R.items.findIndex((_,i)=>!R.done.includes(i));R.k=n<0?0:n;
  kill();document.body.classList.add('pt');if($('#rx').open)$('#rx').close();document.title=R.t;drawPt();scrollTo({top:0,behavior:'instant'});if(EMBED)api().catch(()=>{})}
 function drawPt(){kill();const c=R.items[R.k],n=R.items.length,d=R.done.length;
- $('#pt').innerHTML=`${R.preview?'<div class="w" style="padding-block:10px;background:var(--sun)"><button type="button" data-do="unview">結束預覽，回到編輯</button></div>':''}<div class="hd"><div class="w"><div><div><h1 style="font-size:clamp(27px,4vw,44px)">${E(R.t)}</h1>${R.f?`<p><b>${E(R.f)}</b></p>`:''}${R.n?`<p style="white-space:pre-wrap">${E(R.n)}</p>`:''}<p class="src">${[R.to&&'交接給：'+E(R.to),R.by&&'交接的人：'+E(R.by),E(R.d)].filter(Boolean).join('・')}</p></div></div><img src="${A('rx')}" alt=""></div></div>
- ${c?`<div class="w gd"><div><p style="margin-bottom:6px"><b>今天完成 ${d}／${n} 段</b></p><div class="bar" style="margin-bottom:12px"><i style="width:${d/n*100}%"></i></div><div id="pl">${R.items.map((x,i)=>`<button type="button" data-go="${i}" class="${R.done.includes(i)?'dn':''}" aria-current="${i===R.k}"><b>${R.done.includes(i)?'✓':i+1}</b><span>${E(qt(x))}<small>${E(D.v[x.v].t)}</small></span></button>`).join('')}</div>${R.miss?`<p class="src">有 ${R.miss} 段影片已經下架，請和交接的人確認。</p>`:''}</div>
- <div class="st" id="st"><h2><small style="display:block;color:var(--coral);font-size:19px">第 ${R.k+1} 段</small>${E(qt(c))}</h2>${clipHTML(c,true)}<p class="warn">這是練習參考，不能取代醫師或治療師的指示。疼痛、頭暈、喘不過氣就停下來。突然臉歪、手腳無力、講話不清，立刻打 119。</p>
- <div class="fin">${R.k?'<button type="button" data-do="prev">上一段</button>':''}<button type="button" class="p" data-do="done">${R.done.includes(R.k)?(R.k<n-1?'下一段':'今天都完成了'):(R.k<n-1?'做完了，下一段':'做完了')}</button></div></div></div>`:'<div class="w" style="padding-block:30px"><p>這份交接單裡沒有可以播放的片段，請和交接的人確認網址。</p></div>'}`}
+ $('#pt').innerHTML=`${R.preview?'<div class="w" style="padding-block:10px;background:var(--sun)"><button type="button" data-do="unview">結束預覽，回到編輯</button></div>':''}<div class="hd"><div class="w"><div><div><h1 style="font-size:clamp(27px,4vw,44px)">${E(R.t)}</h1>${R.f?`<p><b>${E(R.f)}</b></p>`:''}${R.n?`<p style="white-space:pre-wrap">${E(R.n)}</p>`:''}<p class="src">${[R.to&&'開給：'+E(R.to),R.by&&'開立的人：'+E(R.by),E(R.d)].filter(Boolean).join('・')}</p></div></div><img src="${A('rx')}" alt=""></div></div>
+ ${c?`<div class="w gd"><div><p style="margin-bottom:6px"><b>今天完成 ${d}／${n} 項</b></p><div class="bar" style="margin-bottom:12px"><i style="width:${d/n*100}%"></i></div><div id="pl">${R.items.map((x,i)=>`<button type="button" data-go="${i}" class="${R.done.includes(i)?'dn':''}" aria-current="${i===R.k}"><b>${R.done.includes(i)?'✓':i+1}</b><span>${kd(x)}${E(qt(x))}<small>${E(x.mv?x.dz:sub(x))}</small></span></button>`).join('')}</div>${R.miss?`<p class="src">有 ${R.miss} 項已經下架，請和開立的人確認。</p>`:''}</div>
+ <div class="st" id="st"><h2><small style="display:block;color:var(--coral);font-size:19px">第 ${R.k+1} 項・${c.mv?'運動':'活動'}</small>${E(qt(c))}</h2>${clipHTML(c,true)}<p class="warn">這是練習參考，不是藥品處方，也不能取代醫師或治療師的指示。疼痛、頭暈、喘不過氣就停下來。突然臉歪、手腳無力、講話不清，立刻打 119。</p>
+ <div class="fin">${R.k?'<button type="button" data-do="prev">上一項</button>':''}<button type="button" class="p" data-do="done">${R.done.includes(R.k)?(R.k<n-1?'下一項':'今天都完成了'):(R.k<n-1?'做完了，下一項':'做完了')}</button></div></div></div>`:'<div class="w" style="padding-block:30px"><p>這份處方箋裡沒有可以看的內容，請和開立的人確認網址。</p></div>'}`}
 function step(k){R.k=k;drawPt();$('#st').scrollIntoView({block:'start',behavior:'instant'})}
 function leavePt(){kill();document.body.classList.remove('pt');document.title='長照生活復能影片庫';R=null}
 
@@ -349,7 +401,7 @@ const DO={
  back(){if(history.state?.d)history.back();else{home();history.replaceState(null,'',location.pathname+location.search)}},
  rx(){drawRx();$('#rx').showModal()},close(){$('#rx').close()},make,
  view(){if(chk())client(pack(),true)},unview(){leavePt();DO.rx()},
- own(){window.openReport?openReport({type:'其他',item:clip?clip.v:'',itemName:'權利人聯絡：要求下架或更正'+(clip?'／'+D.v[clip.v].t:'')}):say('聯絡表單還沒載入，請稍後再按一次。')},
+ own(){window.openReport?openReport({type:'其他',item:clip?clip.v||clip.t:'',itemName:'權利人聯絡：要求下架或更正'+(clip?'／'+(clip.mv?clip.t:D.v[clip.v].t):'')}):say('聯絡表單還沒載入，請稍後再按一次。')},
  text(){if(chk())clip2(lines(),'文字已複製，可以貼到 LINE。這個版本會連到 YouTube，國外影片在 YouTube 上沒有中文翻譯。')},
  tpl(){if(!chk())return;const t=structuredClone(rx),k=tpl.findIndex(x=>x.t===t.t);k<0?tpl.push(t):tpl[k]=t;save();drawRx();say(`已存成範本「${E(rx.t)}」。`)},
  clr(){const o=rx;rx=blank();rx.by=o.by;save();drawRx();drawPane();$('#out').innerHTML='<p>已清空。<button type="button" id="undo">復原</button></p>';$('#undo').onclick=()=>{rx=o;save();drawRx();drawPane()}},
@@ -359,10 +411,13 @@ const DO={
 const active=()=>R?R.items[R.k]:clip;
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.do)DO[d.do](t);
+ else if(d.md)setMode(d.md);
+ else if(d.mk){const v=mf[d.mk]===d.mx?'':d.mx;mf[d.mk]=v;show()}
+ else if(d.fv){t.closest('.mvp').querySelector('.fr').dataset.v=d.fv;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
  else if(d.g){setG(d.g);if(t.closest('.book'))$('#cats').scrollIntoView({block:'start'})}
  else if(d.k!=null&&t.closest('#ks')){stk=d.k;show()}
  else if(d.c){act=act===d.c?'':d.c;stk='';show()}
- else if(d.src){src=d.src;put('ltc-src',src);const h=drawList();if(innerWidth>900&&h[0]&&!okS(clip))pick(first(h.find(q=>q.id===cur)||h[0]))}
+ else if(d.src){src=d.src;put('ltc-src',src);const h=drawList();if(innerWidth>900&&h[0]&&(clip.mv||!okS(clip)))pick(first(h.find(q=>q.id===cur)||h[0]))}
  else if(d.q)open(first({id:d.q}));else if(d.i)open(byId[d.i]);
  else if(d.rx)toggleRx(+d.rx);else if(d.fav)toggleFav(+d.fav);
  else if(d.at)play(t.closest('.now'),active(),+d.at);
@@ -373,21 +428,21 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(d.del){tpl.splice(+d.del,1);save();drawRx()}});
 $('#rx').addEventListener('input',e=>{const f={'r-t':'t','r-f':'f','r-n':'n','r-b':'by','r-to':'to'}[e.target.id];if(f){rx[f]=e.target.value;if(f==='by')put('ltc-by',rx.by)}
  else if(e.target.dataset.ks){const x=rx.items[+e.target.closest('.it').dataset.k],i=+e.target.dataset.ks;x.ks=(x.ks||[]).filter(n=>n!==i);if(e.target.checked)x.ks.push(i)}
- else if(e.target.dataset.f){const w=e.target.closest('.it'),x=rx.items[+w.dataset.k],b=byId[x.id];if(e.target.dataset.f==='m')x.m=e.target.value;else if(e.target.dataset.f==='h')x.h=+e.target.value;else{const[si,ei]=w.querySelectorAll('[data-f=s],[data-f=e]'),s=pt(si.value),n=pt(ei.value),ok=s>=0&&n>s&&n<=D.v[b.v].d;si.setAttribute('aria-invalid',!ok);ei.setAttribute('aria-invalid',!ok);if(ok){delete x.s;delete x.e;if(s!==b.s||n!==b.e){x.s=s;x.e=n}}}}save()});
+ else if(e.target.dataset.f){const w=e.target.closest('.it'),x=rx.items[+w.dataset.k],b=byId[x.id];if(e.target.dataset.f==='m')x.m=e.target.value;else if(e.target.dataset.f==='dz'){const v=e.target.value.trim();if(v&&v!==b.d)x.dz=v;else delete x.dz}else if(e.target.dataset.f==='h')x.h=+e.target.value;else{const[si,ei]=w.querySelectorAll('[data-f=s],[data-f=e]'),s=pt(si.value),n=pt(ei.value),ok=s>=0&&n>s&&n<=D.v[b.v].d;si.setAttribute('aria-invalid',!ok);ei.setAttribute('aria-invalid',!ok);if(ok){delete x.s;delete x.e;if(s!==b.s||n!==b.e){x.s=s;x.e=n}}}}save()});
 $('#pt').addEventListener('change',e=>{if(!e.target.dataset.ck)return;const i=+e.target.dataset.ck,a=(R.ck[R.k]||[]).filter(n=>n!==i);if(e.target.checked)a.push(i);R.ck[R.k]=a;put(R.key,{d:today(),l:R.done,c:R.ck})});
-$('#find').addEventListener('input',e=>{term=e.target.value.trim();view='q';const h=drawList();if(innerWidth>900&&term&&h[0]&&!h.some(q=>q.id===cur))pick(first(h[0]))});
+$('#find').addEventListener('input',e=>{term=e.target.value.trim();view='q';const h=drawList();if(innerWidth>900&&term&&h[0]){if(mode==='m')h.includes(clip)||pick(h[0]);else if(!h.some(q=>q.id===cur))pick(first(h[0]))}});
 
 /* 手機轉向時，把播放中的影片對齊畫面 */
 matchMedia('(orientation:landscape)').addEventListener('change',()=>setTimeout(()=>{if(P&&innerWidth<1000)scrollTo({top:P.box.querySelector('.pl').getBoundingClientRect().top+scrollY-(innerWidth>innerHeight?0:90),behavior:'instant'})},250));
 /* ---- 開始 ---- */
 $('#bk').innerHTML=`<img src="${A('hero')}" alt="紙雕立體書：客廳裡扶著助行器的長輩、臥室裡照服員協助長輩坐起、餐桌前用一隻手吃飯的長輩、玄關前教孩子穿鞋的父母">`+HOT.map(([g,x,y,w,h])=>`<button type="button" data-g="${g}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" aria-label="${gName(g)}"><span>${g.length>2?g:gName(g)}</span></button>`).join('');
 $('#gs').innerHTML=GR.map(([g,n,d])=>`<button type="button" data-g="${g}">${n}<small>${d}</small></button>`).join('');
-$('.grp').innerHTML=ACT.map(([c,a])=>`<button type="button" data-c="${c}"><img src="${A(a)}" alt=""><b>${c}</b></button>`).join('');$('#rximg').src=A('rx');
+$('#rximg').src=A('rx');
 const V=Object.values(D.v),nt=Object.keys(D.tr).length;
-$('#abt').textContent=`收錄 ${Q.length} 個生活問題、${D.c.length} 個片段，來自 ${V.length} 支 YouTube 公開影片，其中國外 ${V.filter(v=>v.r!=='台灣').length} 支；${nt} 支外語影片附繁體中文翻譯。說法或動作和現行做法不同的影片，會加上專業備註和出處。影片與縮圖都由 YouTube 直接播放和顯示，版權屬原頻道。中文翻譯只涵蓋本站選用的片段，是方便理解的非官方翻譯，不是原頻道提供。本站免費公開、不營利；權利人如不同意收錄或翻譯，請按下方按鈕，收到後會移除。秒數、重點和翻譯由 AI 整理，尚待職能治療師逐支確認（${D.date} 整理）。`;
-function route(){const h=location.hash.slice(1);if(h.startsWith('rx-')){try{client(dec(h.slice(3)))}catch{document.body.classList.add('pt');$('#pt').innerHTML='<div class="w" style="padding-block:40px;display:grid;gap:14px"><h1>這個交接網址不完整</h1><p>可能是複製時少了一段。請交接的人重新傳一次網址。</p></div>'}return true}
- if(R||document.body.classList.contains('pt'))leavePt();const m=/^([a-z-]+?)(?:-c(\d+))?$/.exec(h),q=m&&Q.find(x=>x.id===m[1]);
- if(q){if(q.g!==gp&&!term){gp=q.g;act=stk=''}const c=byId[m[2]];open(c&&c.q===q.id?c:byQ[q.id][0],false);return true}home();return false}
+$('#abt').textContent=`收錄 ${Q.length} 個生活問題、${D.c.length} 個片段，來自 ${V.length} 支 YouTube 公開影片，其中國外 ${V.filter(v=>v.r!=='台灣').length} 支；${nt} 支外語影片附繁體中文翻譯。另有 ${MV.length} 個肌力運動，取自「居家肌力訓練資料庫」。說法或動作和現行做法不同的影片，會加上專業備註和出處。影片與縮圖都由 YouTube 直接播放和顯示，版權屬原頻道。中文翻譯只涵蓋本站選用的片段，是方便理解的非官方翻譯，不是原頻道提供。本站免費公開、不營利；權利人如不同意收錄或翻譯，請按下方按鈕，收到後會移除。秒數、重點和翻譯由 AI 整理，尚待職能治療師逐支確認（${D.date} 整理）。`;
+function route(){const h=location.hash.slice(1);const n2=/^r[0-9a-z]{2}D/.test(h);if(n2||h.startsWith('rx-')){try{client(n2?dec2(h):dec(h.slice(3)))}catch{document.body.classList.add('pt');$('#pt').innerHTML='<div class="w" style="padding-block:40px;display:grid;gap:14px"><h1>這個處方網址不完整</h1><p>可能是複製時少了一段。請開立的人重新傳一次網址。</p></div>'}return true}
+ if(R||document.body.classList.contains('pt'))leavePt();const mv=/^m(\d+)$/.exec(h);if(mv&&byId[mv[1]]?.mv){mode='m';open(byId[mv[1]],false);return true}const m=/^([a-z-]+?)(?:-c(\d+))?$/.exec(h),q=m&&Q.find(x=>x.id===m[1]);
+ if(q){mode='a';if(q.g!==gp&&!term){gp=q.g;act=stk=''}const c=byId[m[2]];open(c&&c.q===q.id?c:byQ[q.id][0],false);return true}home();return false}
 if(EMBED){const r=document.createElement('script');r.src='https://mattsue1003.github.io/oth-report-button/report.js';r.dataset.site='長照生活復能影片庫';r.dataset.color='#2b4170';r.onload=()=>document.querySelector('[data-oth-report]')?.shadowRoot?.querySelector('.fab')?.remove();document.body.append(r)}else $('[data-do=own]').parentNode.remove();
-save();if(!route())pick(first(drawList()[0]||Q[0]));addEventListener('popstate',route);addEventListener('hashchange',route);
+save();if(!route()){const h=drawList();pick(mode==='m'?h[0]||MV[0]:first(h[0]||Q[0]))}addEventListener('popstate',route);addEventListener('hashchange',route);
 }</script></body></html>
